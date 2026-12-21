@@ -4,9 +4,8 @@
  *
  * Each provider's own "list models" API is used so the dropdown always
  * reflects what the key can actually access, instead of a hardcoded list
- * that would drift out of date. Providers without a public list-models
- * endpoint (e.g. Perplexity) are left out of the fetcher map on purpose --
- * the caller falls back to manual model-ID entry for those.
+ * that would drift out of date. A provider without a fetcher in the map
+ * falls back to manual model-ID entry.
  *
  * A provider's raw list-models response usually mixes every capability it
  * offers -- chat, image, audio, embeddings, moderation -- in one response.
@@ -193,188 +192,9 @@ function bew_fetch_google_models( $api_key, $capability = 'text' ) {
 }
 
 /**
- * Fetch selectable models from xAI (Grok). API is OpenAI-compatible in shape.
- *
- * @param string $api_key Raw (unencrypted) API key.
- * @return array<int, array{id: string, label: string}>|WP_Error
- */
-function bew_fetch_xai_models( $api_key ) {
-	$response = wp_remote_get( 'https://api.x.ai/v1/models', [
-		'headers' => [ 'Authorization' => 'Bearer ' . $api_key ],
-		'timeout' => 15,
-	] );
-
-	if ( is_wp_error( $response ) ) {
-		return $response;
-	}
-
-	$code = (int) wp_remote_retrieve_response_code( $response );
-	$body = json_decode( wp_remote_retrieve_body( $response ), true );
-
-	if ( 200 !== $code ) {
-		return new WP_Error( 'bew_ai_http_' . $code, bew_ai_http_error_message( $code, is_array( $body ) ? $body : null ) );
-	}
-	if ( empty( $body['data'] ) || ! is_array( $body['data'] ) ) {
-		return new WP_Error( 'bew_ai_bad_response', __( 'Unexpected response from provider.', 'bosa-elementor-for-woocommerce' ) );
-	}
-
-	$models = [];
-	foreach ( $body['data'] as $model ) {
-		if ( ! empty( $model['id'] ) ) {
-			$models[] = [ 'id' => $model['id'], 'label' => $model['id'] ];
-		}
-	}
-
-	return $models;
-}
-
-/**
- * Fetch selectable models from OpenRouter. API is OpenAI-compatible in shape,
- * aggregating many providers' models behind one key. Each model's own pricing
- * is included in the response, so free (":free"-suffixed, $0/$0 priced)
- * models can be flagged and sorted first -- a key with no credits purchased
- * can only use those.
- *
- * @param string $api_key Raw (unencrypted) API key.
- * @return array<int, array{id: string, label: string}>|WP_Error
- */
-function bew_fetch_openrouter_models( $api_key ) {
-	$response = wp_remote_get( 'https://openrouter.ai/api/v1/models', [
-		'headers' => [ 'Authorization' => 'Bearer ' . $api_key ],
-		'timeout' => 15,
-	] );
-
-	if ( is_wp_error( $response ) ) {
-		return $response;
-	}
-
-	$code = (int) wp_remote_retrieve_response_code( $response );
-	$body = json_decode( wp_remote_retrieve_body( $response ), true );
-
-	if ( 200 !== $code ) {
-		return new WP_Error( 'bew_ai_http_' . $code, bew_ai_http_error_message( $code, is_array( $body ) ? $body : null ) );
-	}
-	if ( empty( $body['data'] ) || ! is_array( $body['data'] ) ) {
-		return new WP_Error( 'bew_ai_bad_response', __( 'Unexpected response from provider.', 'bosa-elementor-for-woocommerce' ) );
-	}
-
-	$models = [];
-	foreach ( $body['data'] as $model ) {
-		if ( empty( $model['id'] ) ) {
-			continue;
-		}
-
-		$is_free = isset( $model['pricing']['prompt'], $model['pricing']['completion'] )
-			&& '0' === (string) $model['pricing']['prompt']
-			&& '0' === (string) $model['pricing']['completion'];
-
-		$label = ! empty( $model['name'] ) ? $model['name'] : $model['id'];
-		if ( $is_free ) {
-			$label .= ' ' . __( '(Free)', 'bosa-elementor-for-woocommerce' );
-		}
-
-		$models[] = [ 'id' => $model['id'], 'label' => $label, 'free' => $is_free ];
-	}
-
-	// Free models first (a key with no credits purchased can only use those), alphabetical within each group.
-	usort( $models, function ( $a, $b ) {
-		if ( $a['free'] !== $b['free'] ) {
-			return $a['free'] ? -1 : 1;
-		}
-		return strcasecmp( $a['label'], $b['label'] );
-	} );
-
-	return array_map( function ( $m ) {
-		return [ 'id' => $m['id'], 'label' => $m['label'] ];
-	}, $models );
-}
-
-/**
- * Fetch selectable models from Mistral. API is OpenAI-compatible in shape.
- *
- * @param string $api_key Raw (unencrypted) API key.
- * @return array<int, array{id: string, label: string}>|WP_Error
- */
-function bew_fetch_mistral_models( $api_key ) {
-	$response = wp_remote_get( 'https://api.mistral.ai/v1/models', [
-		'headers' => [ 'Authorization' => 'Bearer ' . $api_key ],
-		'timeout' => 15,
-	] );
-
-	if ( is_wp_error( $response ) ) {
-		return $response;
-	}
-
-	$code = (int) wp_remote_retrieve_response_code( $response );
-	$body = json_decode( wp_remote_retrieve_body( $response ), true );
-
-	if ( 200 !== $code ) {
-		return new WP_Error( 'bew_ai_http_' . $code, bew_ai_http_error_message( $code, is_array( $body ) ? $body : null ) );
-	}
-	if ( empty( $body['data'] ) || ! is_array( $body['data'] ) ) {
-		return new WP_Error( 'bew_ai_bad_response', __( 'Unexpected response from provider.', 'bosa-elementor-for-woocommerce' ) );
-	}
-
-	$models = [];
-	foreach ( $body['data'] as $model ) {
-		if ( ! empty( $model['id'] ) ) {
-			$models[] = [ 'id' => $model['id'], 'label' => $model['id'] ];
-		}
-	}
-
-	usort( $models, function ( $a, $b ) {
-		return strcmp( $a['id'], $b['id'] );
-	} );
-
-	return $models;
-}
-
-/**
- * Fetch selectable models from Groq. API is OpenAI-compatible in shape,
- * served under Groq's own "/openai/v1" namespace.
- *
- * @param string $api_key Raw (unencrypted) API key.
- * @return array<int, array{id: string, label: string}>|WP_Error
- */
-function bew_fetch_groq_models( $api_key ) {
-	$response = wp_remote_get( 'https://api.groq.com/openai/v1/models', [
-		'headers' => [ 'Authorization' => 'Bearer ' . $api_key ],
-		'timeout' => 15,
-	] );
-
-	if ( is_wp_error( $response ) ) {
-		return $response;
-	}
-
-	$code = (int) wp_remote_retrieve_response_code( $response );
-	$body = json_decode( wp_remote_retrieve_body( $response ), true );
-
-	if ( 200 !== $code ) {
-		return new WP_Error( 'bew_ai_http_' . $code, bew_ai_http_error_message( $code, is_array( $body ) ? $body : null ) );
-	}
-	if ( empty( $body['data'] ) || ! is_array( $body['data'] ) ) {
-		return new WP_Error( 'bew_ai_bad_response', __( 'Unexpected response from provider.', 'bosa-elementor-for-woocommerce' ) );
-	}
-
-	$models = [];
-	foreach ( $body['data'] as $model ) {
-		if ( ! empty( $model['id'] ) ) {
-			$models[] = [ 'id' => $model['id'], 'label' => $model['id'] ];
-		}
-	}
-
-	usort( $models, function ( $a, $b ) {
-		return strcmp( $a['id'], $b['id'] );
-	} );
-
-	return $models;
-}
-
-/**
  * Dispatch to the right provider's live model fetcher.
  *
- * Providers with no entry (e.g. Perplexity, which has no public list-models
- * endpoint) return a `bew_ai_no_live_fetch` WP_Error so the caller can fall
+ * Providers with no entry return a `bew_ai_no_live_fetch` WP_Error so the caller can fall
  * back to manual model-ID entry instead of treating it as a hard failure.
  *
  * @param string $type       Provider type key (see bew_get_ai_provider_types()).
@@ -394,10 +214,6 @@ function bew_fetch_ai_provider_models( $type, $api_key, $capability = 'text' ) {
 		'openai'     => 'bew_fetch_openai_models',
 		'anthropic'  => 'bew_fetch_anthropic_models',
 		'google'     => 'bew_fetch_google_models',
-		'xai'        => 'bew_fetch_xai_models',
-		'openrouter' => 'bew_fetch_openrouter_models',
-		'mistral'    => 'bew_fetch_mistral_models',
-		'groq'       => 'bew_fetch_groq_models',
 	] );
 
 	if ( empty( $fetchers[ $type ] ) || ! is_callable( $fetchers[ $type ] ) ) {
@@ -472,7 +288,7 @@ function bew_ai_weekly_model_refresh() {
 		return;
 	}
 
-	$providers            = BEW_Plugin_Settings::get( 'ai_providers', [] );
+	$providers            = bosa_ewc_get_supported_ai_providers();
 	$image_capable_types  = function_exists( 'bew_ai_image_capable_provider_types' ) ? bew_ai_image_capable_provider_types() : [];
 
 	foreach ( $providers as $p ) {

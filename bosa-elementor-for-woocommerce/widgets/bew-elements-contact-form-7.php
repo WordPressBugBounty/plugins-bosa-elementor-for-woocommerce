@@ -478,14 +478,20 @@ class BEW_Contact_Form_7 extends BEW_Settings {
 
 	protected function render() {
         $settings       	= $this->get_settings_for_display();   
-		$contact_form_title = get_the_title($settings['bew_contact_form']);
 		$label_class = $settings['show_label'] == 'yes' ? 'bew-show-label' : 'bew-hide-label';
 
-		$short_code_handle 	=  '[contact-form-7 id="'.absint( $settings['bew_contact_form'] ).'" title="'.esc_attr( $contact_form_title ).'"]';
+		// Only a real Contact Form 7 form, and only its numeric ID in the shortcode:
+		// nothing from the saved settings or a post title can add shortcode syntax.
+		$form_id = absint( isset( $settings['bew_contact_form'] ) ? $settings['bew_contact_form'] : 0 );
+		if ( $form_id && 'wpcf7_contact_form' !== get_post_type( $form_id ) ) {
+			$form_id = 0;
+		}
+
+		$short_code_handle 	=  '[contact-form-7 id="' . $form_id . '"]';
 		if (class_exists( 'WPCF7' ) ) {
 		?>
 			<section class="bew-elements-widgets bew-elements-contact-forms <?php echo esc_attr( $label_class); ?>">
-				<?php  if( !empty( $settings['bew_contact_form'] )): echo do_shortcode($short_code_handle); endif; ?>
+				<?php  if( $form_id ): echo do_shortcode($short_code_handle); endif; ?>
 	    	</section>
 		<?php
 		}else{ ?>

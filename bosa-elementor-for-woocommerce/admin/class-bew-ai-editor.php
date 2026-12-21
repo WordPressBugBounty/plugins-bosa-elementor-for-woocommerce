@@ -35,7 +35,7 @@ class BEW_AI_Editor {
 			true
 		);
 
-		$providers  = BEW_Plugin_Settings::get( 'ai_providers', [] );
+		$providers  = function_exists( 'bosa_ewc_get_supported_ai_providers' ) ? bosa_ewc_get_supported_ai_providers() : BEW_Plugin_Settings::get( 'ai_providers', [] );
 		$types      = function_exists( 'bew_get_ai_provider_types' ) ? bew_get_ai_provider_types() : [];
 		$connected  = [];
 
@@ -68,7 +68,6 @@ class BEW_AI_Editor {
 			'fieldMap'           => function_exists( 'bosa_ewc_get_ai_field_map' ) ? bosa_ewc_get_ai_field_map() : [],
 			'hasConnectedProvider' => bew_has_connected_ai_provider(),
 			'connectedProviders' => $connected,
-			'isBeta'             => bew_ai_is_beta(),
 			'iconUrl'            => BEW_URL . 'admin/assets/svg/bew-ai.svg',
 			// Shown as a small upgrade note at the bottom of the card --
 			// pointless once Pro is already active, so gated the same way
@@ -77,7 +76,6 @@ class BEW_AI_Editor {
 			'pricingUrl'         => class_exists( 'BEW_Admin' ) ? BEW_Admin::PRICING_URL : 'https://bew.bosathemes.com/pricing',
 			'i18n'               => [
 				'buttonLabel'        => __( 'BEW AI', 'bosa-elementor-for-woocommerce' ),
-				'betaTag'            => __( 'Beta', 'bosa-elementor-for-woocommerce' ),
 				'generatorSubtitle'  => __( 'Text Generator', 'bosa-elementor-for-woocommerce' ),
 				'connectMessage'     => __( 'Connect an AI provider in BEW Settings to use this feature.', 'bosa-elementor-for-woocommerce' ),
 				'openSettings'       => __( 'Open AI Integration Settings', 'bosa-elementor-for-woocommerce' ),

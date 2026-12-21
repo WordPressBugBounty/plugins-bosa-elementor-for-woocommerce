@@ -24,32 +24,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function bew_get_ai_provider_types() {
 	$types = [
-		// Order is deliberate: providers with a genuine no-card free tier first
-		// (Google, OpenRouter, Mistral), then paid-only providers, with Groq
-		// last since its free tier -- while real -- isn't obvious from its own
-		// pricing page and gets easily missed at a glance.
+		// Only the providers WordPress core supports: Google, OpenAI and
+		// Anthropic (since 2.1.4). Google first, as it has a no-card free tier.
 		'google' => [
 			'label'     => __( 'Google', 'bosa-elementor-for-woocommerce' ),
 			'help_html' => sprintf(
 				/* translators: %s: link to Google AI Studio */
 				__( 'Free to use, no card required (Gemini Flash models, rate-limited). You can get your API Keys in your %s.', 'bosa-elementor-for-woocommerce' ),
 				'<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Google AI Studio ↗', 'bosa-elementor-for-woocommerce' ) . '</a>'
-			),
-		],
-		'openrouter' => [
-			'label'     => __( 'OpenRouter', 'bosa-elementor-for-woocommerce' ),
-			'help_html' => sprintf(
-				/* translators: %s: link to the OpenRouter API keys page */
-				__( 'Includes free models with no card required. For paid models, you will use the same OpenRouter balance you already top up -- BEW AI never adds an extra charge on top. Get your API key from your %s.', 'bosa-elementor-for-woocommerce' ),
-				'<a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">' . esc_html__( 'OpenRouter Account ↗', 'bosa-elementor-for-woocommerce' ) . '</a>'
-			),
-		],
-		'mistral' => [
-			'label'     => __( 'Mistral', 'bosa-elementor-for-woocommerce' ),
-			'help_html' => sprintf(
-				/* translators: %s: link to the Mistral console API keys page */
-				__( 'Includes a rate-limited free tier for evaluation. Beyond that, you will use the same balance you already have with Mistral -- BEW AI never adds an extra charge on top. Get your API key from your %s.', 'bosa-elementor-for-woocommerce' ),
-				'<a href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Mistral Console ↗', 'bosa-elementor-for-woocommerce' ) . '</a>'
 			),
 		],
 		'openai' => [
@@ -68,39 +50,6 @@ function bew_get_ai_provider_types() {
 				'<a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Anthropic Account ↗', 'bosa-elementor-for-woocommerce' ) . '</a>'
 			),
 		],
-		'replicate' => [
-			'label'     => __( 'Replicate', 'bosa-elementor-for-woocommerce' ),
-			'help_html' => sprintf(
-				/* translators: %s: link to the Replicate API tokens page */
-				__( 'No free tier -- pay-per-run. But you will use the same balance you already pay for -- BEW AI never adds an extra charge on top. Get your API token from your %s.', 'bosa-elementor-for-woocommerce' ),
-				'<a href="https://replicate.com/account/api-tokens" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Replicate Account ↗', 'bosa-elementor-for-woocommerce' ) . '</a>'
-			),
-		],
-		'xai' => [
-			'label'     => __( 'xAI (Grok)', 'bosa-elementor-for-woocommerce' ),
-			'help_html' => sprintf(
-				/* translators: %s: link to the xAI console */
-				__( 'xAI (Grok) requires a paid account, but you will use the same balance you already pay for -- BEW AI never adds an extra charge on top. You can get your API Keys in your %s.', 'bosa-elementor-for-woocommerce' ),
-				'<a href="https://console.x.ai/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'xAI Console ↗', 'bosa-elementor-for-woocommerce' ) . '</a>'
-			),
-		],
-		'perplexity' => [
-			'label'     => __( 'Perplexity', 'bosa-elementor-for-woocommerce' ),
-			// referral_code intentionally left blank -- filled in later once a referrer account exists.
-			'help_html' => sprintf(
-				/* translators: %s: link to the Perplexity account/signup page */
-				__( 'Perplexity.ai is a paid service ($10 free credit on signup) -- beyond that, you will use the same balance you already pay for and BEW AI never adds an extra charge on top. You can get your API Keys in your %s.', 'bosa-elementor-for-woocommerce' ),
-				'<a href="https://www.perplexity.ai/pro?referral_code=" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Perplexity Account ↗', 'bosa-elementor-for-woocommerce' ) . '</a>'
-			),
-		],
-		'groq' => [
-			'label'     => __( 'Groq', 'bosa-elementor-for-woocommerce' ),
-			'help_html' => sprintf(
-				/* translators: %s: link to the Groq console API keys page */
-				__( 'Free to use, no card required, across their full model catalog (rate-limited). Get your API key from your %s.', 'bosa-elementor-for-woocommerce' ),
-				'<a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">' . esc_html__( 'GroqCloud Console ↗', 'bosa-elementor-for-woocommerce' ) . '</a>'
-			),
-		],
 	];
 
 	/**
@@ -114,9 +63,8 @@ function bew_get_ai_provider_types() {
 /**
  * Pull the provider's own error detail out of its response body, when
  * present, so the user (and whoever's debugging) sees the real reason
- * instead of a bare status code. Every provider used here (OpenAI, xAI,
- * Perplexity, and -- as far as could be confirmed -- Anthropic and Google)
- * nests it the same way: {"error": {"message": "..."}}. Returned in full --
+ * instead of a bare status code. Every provider used here (OpenAI, and --
+ * as far as could be confirmed -- Anthropic and Google) nests it the same way: {"error": {"message": "..."}}. Returned in full --
  * the UI collapses long text behind a "Show more" toggle rather than this
  * function cutting it off, so nothing is ever lost.
  *
@@ -173,21 +121,54 @@ function bew_ai_http_error_message( $code, $body = null ) {
 }
 
 /**
- * Whether the BEW AI feature is currently in beta. Single source of truth so
- * every surface (Settings tab, in-editor button, changelog copy) shows the
- * same state, and graduating out of beta later is a one-line change.
+ * Whether a provider type is still offered (see bew_get_ai_provider_types()).
  *
+ * Since 2.1.4 only Google, OpenAI and Anthropic are offered. Connections
+ * saved earlier for a removed provider (OpenRouter, Mistral, Replicate, xAI,
+ * Perplexity, Groq) stay stored, so the user can see and delete them in
+ * Settings, but they are no longer used anywhere.
+ *
+ * @param string $type Provider type key.
  * @return bool
  */
-function bew_ai_is_beta() {
-	return (bool) apply_filters( 'bew_ai_is_beta', true );
+function bosa_ewc_ai_is_supported_provider_type( $type ) {
+	$types = bew_get_ai_provider_types();
+	return is_string( $type ) && '' !== $type && isset( $types[ $type ] );
 }
 
 /**
- * @return bool Whether at least one AI provider is connected.
+ * Saved connections whose provider type is still offered.
+ *
+ * @return array[]
+ */
+function bosa_ewc_get_supported_ai_providers() {
+	$providers = BEW_Plugin_Settings::get( 'ai_providers', [] );
+
+	return array_values( array_filter( (array) $providers, function ( $p ) {
+		return is_array( $p ) && ! empty( $p['type'] ) && bosa_ewc_ai_is_supported_provider_type( $p['type'] );
+	} ) );
+}
+
+/**
+ * Keep BEW Pro's image generation in step with the offered providers: only
+ * types BEW offers (Google, OpenAI, Anthropic) are used for images; Replicate
+ * and Pollinations.ai are not.
+ *
+ * @param string[] $types Image-capable provider types.
+ * @return string[]
+ */
+function bosa_ewc_ai_filter_image_capable_types( $types ) {
+	return array_values( array_filter( (array) $types, function ( $type ) {
+		return bosa_ewc_ai_is_supported_provider_type( $type );
+	} ) );
+}
+add_filter( 'bew_ai_image_capable_provider_types', 'bosa_ewc_ai_filter_image_capable_types' );
+
+/**
+ * @return bool Whether at least one usable AI provider is connected.
  */
 function bew_has_connected_ai_provider() {
-	return ! empty( BEW_Plugin_Settings::get( 'ai_providers', [] ) );
+	return ! empty( bosa_ewc_get_supported_ai_providers() );
 }
 
 /**
@@ -211,7 +192,9 @@ function bew_ai_providers_has_default( $providers ) {
  * @return array|null
  */
 function bew_get_default_ai_provider() {
-	$providers = BEW_Plugin_Settings::get( 'ai_providers', [] );
+	// Only offered providers: a default saved for a removed provider falls
+	// back to the first offered connection.
+	$providers = bosa_ewc_get_supported_ai_providers();
 
 	foreach ( $providers as $p ) {
 		if ( ! empty( $p['is_default'] ) ) {

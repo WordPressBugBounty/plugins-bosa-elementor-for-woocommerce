@@ -80,6 +80,38 @@ class BEW_System_Status {
 				__( 'Needed only for the WooCommerce widgets.', 'bosa-elementor-for-woocommerce' ),
 			),
 			array( 'BEW Pro', self::pro_label(), null, '' ),
+			self::template_source_row(),
+		);
+	}
+
+	/**
+	 * Template Library connection: result of the latest template-server request.
+	 *
+	 * @return array Row: label, value, ok (bool, or null for info only), note.
+	 */
+	private static function template_source_row() {
+		$label  = __( 'Template Library connection', 'bosa-elementor-for-woocommerce' );
+		$status = function_exists( 'bosa_ewc_tl_get_fetch_status' ) ? bosa_ewc_tl_get_fetch_status() : array();
+
+		if ( empty( $status ) || ! isset( $status['ok'] ) ) {
+			return array( $label, __( 'Not checked yet (open the Template Library in Elementor)', 'bosa-elementor-for-woocommerce' ), null, '' );
+		}
+
+		$when = ! empty( $status['time'] )
+			? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $status['time'] )
+			: '';
+
+		if ( $status['ok'] ) {
+			/* translators: %s: date and time */
+			return array( $label, sprintf( __( 'Connected (since %s)', 'bosa-elementor-for-woocommerce' ), $when ), true, '' );
+		}
+
+		return array(
+			$label,
+			/* translators: 1: error message, 2: date and time */
+			sprintf( __( 'Failed: %1$s (%2$s)', 'bosa-elementor-for-woocommerce' ), (string) $status['message'], $when ),
+			false,
+			__( 'This server could not reach the template server. Send this System Status report to Bosa support.', 'bosa-elementor-for-woocommerce' ),
 		);
 	}
 

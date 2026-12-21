@@ -1,9 +1,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: BEW - Elementor Addons, Templates & AI Builder\n"
+"Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-11 09:43+0000\n"
+"POT-Creation-Date: 2026-12-21 15:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.8.5; wp-7.1.3; php-8.5.0\n"
+"X-Loco-Version: 2.8.5; wp-7.2; php-8.5.0\n"
 "X-Domain: bosa-elementor-for-woocommerce"
 
 #: inc/bew-common.php:1244
@@ -33,7 +33,7 @@ msgid "% Comments"
 msgstr ""
 
 #. %1$s: opening <strong> tag, %2$s: closing </strong> tag
-#: bosa-elementor-for-woocommerce.php:330
+#: bosa-elementor-for-woocommerce.php:335
 #, php-format
 msgid ""
 "%1$sBEW%2$s requires %1$sElementor%2$s plugin to be active. Please activate "
@@ -41,7 +41,7 @@ msgid ""
 msgstr ""
 
 #. %1$s: opening <strong> tag, %2$s: closing </strong> tag
-#: bosa-elementor-for-woocommerce.php:337
+#: bosa-elementor-for-woocommerce.php:342
 #, php-format
 msgid ""
 "%1$sBEW%2$s requires %1$sElementor%2$s plugin to be installed and activated. "
@@ -49,7 +49,7 @@ msgid ""
 msgstr ""
 
 #. %d is replaced client-side with the model count.
-#: admin/class-bew-admin.php:212
+#: admin/class-bew-admin.php:223
 msgid "%d models loaded."
 msgstr ""
 
@@ -68,6 +68,12 @@ msgstr ""
 msgid "%dm ago"
 msgstr ""
 
+#. %s: provider type slug, e.g. "groq"
+#: admin/partials/page-settings.php:508
+#, php-format
+msgid "%s (no longer supported, please delete)"
+msgstr ""
+
 #. %s: Plugin name.
 #: inc/template-library/frontend/class-plugin-installer.php:49
 #, php-format
@@ -80,15 +86,11 @@ msgstr ""
 msgid "%s left"
 msgstr ""
 
-#: admin/ai-provider-models.php:273
-msgid "(Free)"
-msgstr ""
-
 #: inc/bew-common.php:287
 msgid "- Select Contact Form -"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:44
+#: widgets/bew-elements-blog.php:40
 msgid "-- Select --"
 msgstr ""
 
@@ -112,7 +114,7 @@ msgstr ""
 msgid "A preset needs both a name and an instruction."
 msgstr ""
 
-#: admin/partials/page-settings.php:491
+#: admin/partials/page-settings.php:492
 msgid "Actions"
 msgstr ""
 
@@ -120,34 +122,34 @@ msgstr ""
 msgid "Activate Bosa"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:332
+#: bosa-elementor-for-woocommerce.php:337
 msgid "Activate Elementor"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:565
+#: bosa-elementor-for-woocommerce.php:570
 msgid "Activate License"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:737
+#: bosa-elementor-for-woocommerce.php:742
 msgid "Activate WooCommerce"
 msgstr ""
 
-#: admin/partials/page-settings.php:585
+#: admin/partials/page-settings.php:603
 msgid ""
 "Activate your BEW Pro license to use Pro widgets, modules, templates, and AI "
 "features."
 msgstr ""
 
-#: admin/partials/page-info.php:89 admin/partials/page-settings.php:584
+#: admin/partials/page-pro-info.php:53 admin/partials/page-settings.php:602
 msgid "Activate Your License"
 msgstr ""
 
-#: admin/class-bew-system-status.php:134
+#: admin/class-bew-system-status.php:166
 msgid "Active"
 msgstr ""
 
 #. %s: plugin version, e.g. "4.3.3".
-#: admin/class-bew-system-status.php:138
+#: admin/class-bew-system-status.php:170
 #, php-format
 msgid "Active (%s)"
 msgstr ""
@@ -175,7 +177,7 @@ msgstr ""
 msgid "Add New %s"
 msgstr ""
 
-#: admin/partials/page-settings.php:480
+#: admin/partials/page-settings.php:481
 msgid "Add Provider"
 msgstr ""
 
@@ -193,7 +195,7 @@ msgstr ""
 msgid "Add your custom id WITHOUT the Pound key. e.g: my-id"
 msgstr ""
 
-#: admin/partials/page-settings.php:490
+#: admin/partials/page-settings.php:491
 msgid "Added"
 msgstr ""
 
@@ -208,7 +210,7 @@ msgstr ""
 msgid "After"
 msgstr ""
 
-#: admin/partials/page-settings.php:52 admin/partials/page-settings.php:359
+#: admin/partials/page-settings.php:53 admin/partials/page-settings.php:360
 msgid "AI Builder"
 msgstr ""
 
@@ -216,7 +218,7 @@ msgstr ""
 msgid "AI feature settings saved"
 msgstr ""
 
-#: admin/partials/page-settings.php:365
+#: admin/partials/page-settings.php:366
 msgid "AI Features"
 msgstr ""
 
@@ -224,11 +226,11 @@ msgstr ""
 msgid "AI provider added"
 msgstr ""
 
-#: admin/partials/page-settings.php:429
+#: admin/partials/page-settings.php:430
 msgid "AI Provider Integration"
 msgstr ""
 
-#: admin/class-bew-ajax.php:594
+#: admin/class-bew-ajax.php:601
 msgid "AI provider removed"
 msgstr ""
 
@@ -236,7 +238,7 @@ msgstr ""
 msgid "Alerts"
 msgstr ""
 
-#: inc/bew-common.php:481 widgets/bew-elements-blog.php:109
+#: inc/bew-common.php:481 widgets/bew-elements-blog.php:105
 #: widgets/bew-elements-carousel-products.php:79
 #: widgets/bew-elements-categories.php:72
 #: widgets/bew-elements-contact-form-7.php:85
@@ -276,19 +278,19 @@ msgstr ""
 msgid "All-in-one Bundle"
 msgstr ""
 
-#: admin/ai-provider-types.php:64
+#: admin/ai-provider-types.php:46
 msgid "Anthropic"
 msgstr ""
 
-#: admin/ai-provider-types.php:68
+#: admin/ai-provider-types.php:50
 msgid "Anthropic Account ↗"
 msgstr ""
 
-#: admin/partials/page-settings.php:455 admin/partials/page-settings.php:489
+#: admin/partials/page-settings.php:456 admin/partials/page-settings.php:490
 msgid "API Key"
 msgstr ""
 
-#: admin/class-bew-ajax.php:213 admin/class-bew-ajax.php:498
+#: admin/class-bew-ajax.php:213 admin/class-bew-ajax.php:505
 msgid "API key is required"
 msgstr ""
 
@@ -301,7 +303,7 @@ msgstr ""
 msgid "Arrows"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:191
+#: widgets/bew-elements-blog.php:187
 #: widgets/bew-elements-carousel-products.php:300
 #: widgets/bew-elements-categories-list.php:155
 #: widgets/bew-elements-categories.php:184
@@ -315,7 +317,7 @@ msgstr ""
 msgid "Ask your hosting provider to update this setting."
 msgstr ""
 
-#: widgets/bew-elements-blog.php:208
+#: widgets/bew-elements-blog.php:204
 msgid "Author"
 msgstr ""
 
@@ -323,13 +325,13 @@ msgstr ""
 msgid "Auto Play"
 msgstr ""
 
-#: admin/class-bew-admin.php:214
+#: admin/class-bew-admin.php:225
 msgid ""
 "Automatic detection isn't available for this provider. Enter the model ID "
 "manually."
 msgstr ""
 
-#: admin/ai-provider-models.php:406
+#: admin/ai-provider-models.php:222
 msgid ""
 "Automatic model detection is not available for this provider. Enter the "
 "model ID manually."
@@ -360,7 +362,7 @@ msgstr ""
 msgid "Back To Templates"
 msgstr ""
 
-#: admin/partials/page-settings.php:317
+#: admin/partials/page-settings.php:318
 #: modules/back-to-top/class-site-settings.php:42
 #: modules/back-to-top/class-site-settings.php:65
 msgid "Back to Top"
@@ -401,8 +403,8 @@ msgid "Background"
 msgstr ""
 
 #: inc/bew-common.php:648 inc/bew-common.php:675 inc/bew-common.php:1035
-#: inc/bew-common.php:1048 widgets/bew-elements-blog.php:396
-#: widgets/bew-elements-blog.php:495
+#: inc/bew-common.php:1048 widgets/bew-elements-blog.php:392
+#: widgets/bew-elements-blog.php:491
 #: widgets/bew-elements-carousel-products.php:318
 #: widgets/bew-elements-carousel-products.php:782
 #: widgets/bew-elements-carousel-products.php:804
@@ -438,12 +440,7 @@ msgstr ""
 msgid "Before"
 msgstr ""
 
-#: admin/class-bew-ai-editor.php:80 admin/partials/page-settings.php:54
-#: admin/partials/page-settings.php:361
-msgid "Beta"
-msgstr ""
-
-#: admin/class-bew-admin.php:48 admin/class-bew-admin.php:49
+#: admin/class-bew-admin.php:49 admin/class-bew-admin.php:50
 msgid "BEW"
 msgstr ""
 
@@ -463,19 +460,19 @@ msgstr ""
 msgid "BEW Back to Top"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:982
+#: bosa-elementor-for-woocommerce.php:987
 msgid "BEW Elements"
 msgstr ""
 
-#: admin/partials/page-info.php:69
+#: admin/partials/page-info.php:57
 msgid "BEW Free VS Pro"
 msgstr ""
 
-#: admin/class-bew-admin.php:61
+#: admin/class-bew-admin.php:62 admin/class-bew-admin.php:63
 msgid "BEW Info"
 msgstr ""
 
-#: admin/partials/page-info.php:54
+#: admin/partials/page-info.php:35
 msgid ""
 "BEW is now installed and ready to use. We hope the following information "
 "will help and you enjoy using it!"
@@ -489,8 +486,19 @@ msgstr ""
 msgid "BEW Pro"
 msgstr ""
 
-#: admin/class-bew-admin.php:60
+#: admin/partials/page-pro-info.php:95
+msgid "BEW Pro Changelog"
+msgstr ""
+
+#: admin/class-bew-admin.php:74 admin/class-bew-admin.php:75
+#: admin/partials/page-info.php:48
 msgid "BEW Pro Info"
+msgstr ""
+
+#: admin/partials/page-pro-info.php:81
+msgid ""
+"BEW Pro is delivered through your license, so an earlier Pro version can't "
+"be reinstalled from here. Contact Bosa support and our team will help you."
 msgstr ""
 
 #: admin/partials/page-products.php:67
@@ -499,13 +507,23 @@ msgid ""
 "3,000+ templates & AI-powered content generation."
 msgstr ""
 
-#: admin/partials/page-info.php:50
+#: admin/partials/page-pro-info.php:43
 msgid ""
 "BEW Pro is installed. Activate your license to unlock Pro widgets, modules, "
 "templates and AI content generation."
 msgstr ""
 
-#: admin/partials/page-settings.php:30
+#. %s: BEW Pro version number, e.g. "2.0.5".
+#: admin/partials/components/component-version-eyebrow.php:23
+#, php-format
+msgid "BEW Pro Version %s"
+msgstr ""
+
+#: admin/partials/page-pro-info.php:68
+msgid "BEW Pro Version Control"
+msgstr ""
+
+#: admin/partials/page-settings.php:31
 msgid "BEW Settings"
 msgstr ""
 
@@ -519,12 +537,18 @@ msgstr ""
 msgid "BEW Templates"
 msgstr ""
 
-#: inc/template-library/elementor/class-source.php:136
-#: inc/template-library/elementor/class-source.php:144
-#: inc/template-library/elementor/class-source.php:152
-#: inc/template-library/elementor/class-source.php:160
-#: inc/template-library/elementor/class-source.php:168
+#: inc/template-library/elementor/class-source.php:141
+#: inc/template-library/elementor/class-source.php:149
+#: inc/template-library/elementor/class-source.php:157
+#: inc/template-library/elementor/class-source.php:165
+#: inc/template-library/elementor/class-source.php:173
 msgid "BEW templates are read-only."
+msgstr ""
+
+#. %s: BEW version number, e.g. "2.1.4".
+#: admin/partials/components/component-version-eyebrow.php:26
+#, php-format
+msgid "BEW Version %s"
 msgstr ""
 
 #: admin/notices/sale-notice.php:129
@@ -535,15 +559,15 @@ msgstr ""
 msgid "Blog"
 msgstr ""
 
-#: admin/partials/page-settings.php:397
+#: admin/partials/page-settings.php:398
 msgid "Blog Generator"
 msgstr ""
 
-#: admin/partials/page-settings.php:88
+#: admin/partials/page-settings.php:89
 msgid "Blog Grid"
 msgstr ""
 
-#: inc/bew-common.php:145 widgets/bew-elements-blog.php:879
+#: inc/bew-common.php:145 widgets/bew-elements-blog.php:875
 #: widgets/bew-elements-grid-products.php:872
 #: widgets/bew-elements-products.php:882
 msgid "Border"
@@ -584,8 +608,8 @@ msgid "Border Hover Color"
 msgstr ""
 
 #: inc/bew-common.php:696 inc/bew-common.php:1065 inc/bew-common.php:1151
-#: widgets/bew-elements-blog.php:400 widgets/bew-elements-blog.php:499
-#: widgets/bew-elements-blog.php:627 widgets/bew-elements-blog.php:884
+#: widgets/bew-elements-blog.php:396 widgets/bew-elements-blog.php:495
+#: widgets/bew-elements-blog.php:623 widgets/bew-elements-blog.php:880
 #: widgets/bew-elements-carousel-products.php:322
 #: widgets/bew-elements-carousel-products.php:571
 #: widgets/bew-elements-carousel-products.php:764
@@ -666,7 +690,7 @@ msgstr ""
 msgid "Box Shadow"
 msgstr ""
 
-#: admin/partials/page-settings.php:431
+#: admin/partials/page-settings.php:432
 msgid ""
 "Bring the account you already use with your AI providers — no separate "
 "subscription, no markup. Pay the provider directly and choose the model that "
@@ -678,7 +702,7 @@ msgstr ""
 msgid "Built-in Preloader"
 msgstr ""
 
-#: admin/partials/page-settings.php:382
+#: admin/partials/page-settings.php:383
 msgid "Bulk Text & Image Generator"
 msgstr ""
 
@@ -689,7 +713,7 @@ msgstr ""
 msgid "Button"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:359 widgets/bew-elements-blog.php:754
+#: widgets/bew-elements-blog.php:355 widgets/bew-elements-blog.php:750
 msgid "Button / Read More"
 msgstr ""
 
@@ -730,7 +754,7 @@ msgstr ""
 msgid "Cat Filter Rule"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:656
+#: widgets/bew-elements-blog.php:652
 #: inc/template-library/inc/class-template-library.php:96
 msgid "Categories"
 msgstr ""
@@ -739,7 +763,7 @@ msgstr ""
 msgid "Categories Dropdown"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:320
+#: widgets/bew-elements-blog.php:316
 msgid "Categories Separator"
 msgstr ""
 
@@ -748,8 +772,8 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: inc/bew-common.php:489 widgets/bew-elements-blog.php:117
-#: widgets/bew-elements-blog.php:143
+#: inc/bew-common.php:489 widgets/bew-elements-blog.php:113
+#: widgets/bew-elements-blog.php:139
 #: widgets/bew-elements-carousel-products.php:86
 #: widgets/bew-elements-categories-list.php:321
 #: widgets/bew-elements-categories.php:80
@@ -764,7 +788,7 @@ msgstr ""
 msgid "Center"
 msgstr ""
 
-#: admin/partials/components/component-changelog.php:28
+#: admin/partials/components/component-changelog.php:32
 msgid "Changelog"
 msgstr ""
 
@@ -788,6 +812,13 @@ msgstr ""
 msgid "Clear all history for this page"
 msgstr ""
 
+#: inc/template-library/elementor/class-modal.php:163
+msgid ""
+"Click \"Sync templates\" to try again. If it keeps happening, contact Bosa "
+"support and include the details below (also shown in BEW > Settings > System "
+"Status)."
+msgstr ""
+
 #: inc/bew-common.php:419
 msgid "Click here"
 msgstr ""
@@ -796,8 +827,8 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:643 widgets/bew-elements-blog.php:663
-#: widgets/bew-elements-blog.php:682 widgets/bew-elements-blog.php:698
+#: widgets/bew-elements-blog.php:639 widgets/bew-elements-blog.php:659
+#: widgets/bew-elements-blog.php:678 widgets/bew-elements-blog.php:694
 #: widgets/bew-elements-carousel-products.php:346
 #: widgets/bew-elements-carousel-products.php:418
 #: widgets/bew-elements-carousel-products.php:594
@@ -832,7 +863,7 @@ msgstr ""
 msgid "Color"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:700
+#: widgets/bew-elements-blog.php:696
 msgid "Color: Hover"
 msgstr ""
 
@@ -840,13 +871,13 @@ msgstr ""
 msgid "Column Gap"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:413 widgets/bew-elements-grid-products.php:349
+#: widgets/bew-elements-blog.php:409 widgets/bew-elements-grid-products.php:349
 #: widgets/bew-elements-products-list.php:334
 #: widgets/bew-elements-products.php:339
 msgid "Columns Gap"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:211
+#: widgets/bew-elements-blog.php:207
 msgid "Comment Count"
 msgstr ""
 
@@ -875,13 +906,13 @@ msgstr ""
 msgid "Compare Label Tooltip"
 msgstr ""
 
-#: admin/partials/page-settings.php:430
+#: admin/partials/page-settings.php:431
 msgid ""
 "Connect AI providers using your own API keys. Keys are stored encrypted and "
 "are only used by AI-powered features in this plugin."
 msgstr ""
 
-#: admin/class-bew-ajax.php:377
+#: admin/class-bew-ajax.php:384
 msgid "Connect an AI provider first"
 msgstr ""
 
@@ -889,16 +920,26 @@ msgstr ""
 msgid "Connect an AI provider in BEW Settings to use this feature."
 msgstr ""
 
-#: admin/partials/page-settings.php:483
+#. %s: date and time
+#: admin/class-bew-system-status.php:106
+#, php-format
+msgid "Connected (since %s)"
+msgstr ""
+
+#: admin/partials/page-settings.php:484
 msgid "Connected Providers"
 msgstr ""
 
 #: widgets/bew-elements-contact-form-7.php:16
-#: admin/partials/page-settings.php:94
+#: admin/partials/page-settings.php:95
 msgid "Contact Form 7"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:58 widgets/bew-elements-cart.php:62
+#: admin/partials/page-pro-info.php:83
+msgid "Contact Support"
+msgstr ""
+
+#: widgets/bew-elements-blog.php:54 widgets/bew-elements-cart.php:62
 #: widgets/bew-elements-categories-list.php:40
 #: widgets/bew-elements-categories.php:40
 #: widgets/bew-elements-dropdown-nav.php:41
@@ -915,7 +956,7 @@ msgstr ""
 msgid "Content Alignment"
 msgstr ""
 
-#: admin/class-bew-admin.php:205
+#: admin/class-bew-admin.php:216
 msgid "Copied!"
 msgstr ""
 
@@ -981,10 +1022,10 @@ msgstr ""
 msgid "Cross Color"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:817 widgets/bew-elements-grid-products.php:810
+#: widgets/bew-elements-blog.php:813 widgets/bew-elements-grid-products.php:810
 #: widgets/bew-elements-products.php:820
 #: admin/partials/tab-system-status.php:23
-#: admin/partials/components/component-changelog.php:35
+#: admin/partials/components/component-changelog.php:50
 msgid "Current"
 msgstr ""
 
@@ -1009,7 +1050,7 @@ msgstr ""
 msgid "Custom URL"
 msgstr ""
 
-#: admin/partials/page-info.php:110
+#: admin/partials/page-info.php:84
 msgid "Customization Request"
 msgstr ""
 
@@ -1017,7 +1058,7 @@ msgstr ""
 msgid "Danger"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:204
+#: widgets/bew-elements-blog.php:200
 #: widgets/bew-elements-carousel-products.php:282
 #: widgets/bew-elements-grid-products.php:296
 #: widgets/bew-elements-products-list.php:281
@@ -1025,14 +1066,14 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: admin/class-bew-admin.php:216 inc/bew-common.php:435
-#: widgets/bew-elements-blog.php:189 widgets/bew-elements-blog.php:203
+#: admin/class-bew-admin.php:227 inc/bew-common.php:435
+#: widgets/bew-elements-blog.php:185 widgets/bew-elements-blog.php:199
 #: widgets/bew-elements-carousel-products.php:50
-#: widgets/bew-elements-site-logo.php:96 admin/partials/page-settings.php:511
+#: widgets/bew-elements-site-logo.php:96 admin/partials/page-settings.php:515
 msgid "Default"
 msgstr ""
 
-#: admin/class-bew-ajax.php:302
+#: admin/class-bew-ajax.php:309
 msgid "Default provider updated"
 msgstr ""
 
@@ -1043,7 +1084,7 @@ msgstr ""
 msgid "Del Price Color"
 msgstr ""
 
-#: admin/class-bew-admin.php:206 admin/partials/page-settings.php:533
+#: admin/class-bew-admin.php:217 admin/partials/page-settings.php:537
 msgid "Delete"
 msgstr ""
 
@@ -1059,7 +1100,7 @@ msgstr ""
 msgid "Delete this preset"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:190
+#: widgets/bew-elements-blog.php:186
 #: widgets/bew-elements-carousel-products.php:301
 #: widgets/bew-elements-categories-list.php:156
 #: widgets/bew-elements-categories.php:185
@@ -1074,23 +1115,23 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:298
+#: widgets/bew-elements-blog.php:294
 msgid "Display Author"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:309
+#: widgets/bew-elements-blog.php:305
 msgid "Display Categories"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:287
+#: widgets/bew-elements-blog.php:283
 msgid "Display Comments"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:276
+#: widgets/bew-elements-blog.php:272
 msgid "Display Date"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:333
+#: widgets/bew-elements-blog.php:329
 msgid "Display Excerpt"
 msgstr ""
 
@@ -1098,7 +1139,7 @@ msgstr ""
 msgid "Display on Hover"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:265
+#: widgets/bew-elements-blog.php:261
 msgid "Display Title"
 msgstr ""
 
@@ -1110,7 +1151,7 @@ msgstr ""
 msgid "Divider Color"
 msgstr ""
 
-#: admin/partials/page-info.php:78
+#: admin/partials/page-info.php:66
 msgid "Documentation"
 msgstr ""
 
@@ -1135,7 +1176,7 @@ msgstr ""
 msgid "Dropdown"
 msgstr ""
 
-#: widgets/bew-elements-dropdown-nav.php:16 admin/partials/page-settings.php:82
+#: widgets/bew-elements-dropdown-nav.php:16 admin/partials/page-settings.php:83
 msgid "Dropdown Nav"
 msgstr ""
 
@@ -1154,29 +1195,29 @@ msgstr ""
 msgid "Edit %s"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:248
+#: widgets/bew-elements-blog.php:244
 msgid "Elements"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:364
+#: widgets/bew-elements-blog.php:360
 msgid "Enable Button"
 msgstr ""
 
-#: admin/partials/page-settings.php:366
+#: admin/partials/page-settings.php:367
 msgid ""
 "Enable or disable individual AI features. Disabled features will not appear "
 "in the editor."
 msgstr ""
 
-#: admin/partials/page-settings.php:313
+#: admin/partials/page-settings.php:314
 msgid "Enable or disable modules."
 msgstr ""
 
-#: admin/partials/page-settings.php:274
+#: admin/partials/page-settings.php:275
 msgid "Enable or disable the BEW Template Library inside the Elementor editor."
 msgstr ""
 
-#: admin/partials/page-settings.php:68
+#: admin/partials/page-settings.php:69
 msgid ""
 "Enable or disable widgets. Disabled widgets will not appear in Elementor."
 msgstr ""
@@ -1188,21 +1229,21 @@ msgid ""
 "for seamless customization and improved workflow efficiency."
 msgstr ""
 
-#: admin/class-bew-admin.php:213
+#: admin/class-bew-admin.php:224
 msgid "Enter model ID, e.g. gpt-4o"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:221 widgets/bew-elements-blog.php:234
+#: widgets/bew-elements-blog.php:217 widgets/bew-elements-blog.php:230
 msgid "Enter the categories slugs seperated by a \"comma\""
 msgstr ""
 
-#: admin/partials/page-settings.php:475
+#: admin/partials/page-settings.php:476
 msgid ""
 "Enter your API key above, then load the models it can access and pick one as "
 "the default."
 msgstr ""
 
-#: admin/partials/page-info.php:92
+#: admin/partials/page-pro-info.php:56
 msgid ""
 "Enter your BEW Pro license key to unlock Pro widgets, modules, 3,000+ "
 "templates & AI-powered Content Generation."
@@ -1212,7 +1253,7 @@ msgstr ""
 msgid "Entrance Animation"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:104 widgets/bew-elements-categories.php:96
+#: widgets/bew-elements-blog.php:100 widgets/bew-elements-categories.php:96
 #: widgets/bew-elements-grid-products.php:79
 #: widgets/bew-elements-products.php:75
 msgid "Equal Heights"
@@ -1225,15 +1266,15 @@ msgid ""
 "Bosa Shop Extension with conversion-boosting WooCommerce features."
 msgstr ""
 
-#: widgets/bew-elements-blog.php:677
+#: widgets/bew-elements-blog.php:673
 msgid "Excerpt"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:344
+#: widgets/bew-elements-blog.php:340
 msgid "Excerpt Length"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:233
+#: widgets/bew-elements-blog.php:229
 #: widgets/bew-elements-carousel-products.php:133
 #: widgets/bew-elements-grid-products.php:149
 #: widgets/bew-elements-products-list.php:134
@@ -1262,7 +1303,7 @@ msgstr ""
 msgid "Exclude Tags"
 msgstr ""
 
-#: admin/partials/page-settings.php:557
+#: admin/partials/page-settings.php:575
 msgid ""
 "Experiencing an issue with this version? You can rollback the previous "
 "version."
@@ -1272,13 +1313,13 @@ msgstr ""
 msgid "Explore our complete suite of premium WordPress products and solutions."
 msgstr ""
 
-#: admin/partials/page-info.php:70
+#: admin/partials/page-info.php:58
 msgid ""
 "Explore the difference between Free and Pro versions and choose what suits "
 "you best."
 msgstr ""
 
-#: inc/template-library/elementor/class-source.php:176
+#: inc/template-library/elementor/class-source.php:181
 msgid "Export is not supported for BEW templates."
 msgstr ""
 
@@ -1298,8 +1339,14 @@ msgstr ""
 msgid "Fade Out Duration (ms)"
 msgstr ""
 
-#: inc/template-library/elementor/class-modal.php:169
+#: inc/template-library/elementor/class-modal.php:171
 msgid "Failed"
+msgstr ""
+
+#. 1: error message, 2: date and time
+#: admin/class-bew-system-status.php:112
+#, php-format
+msgid "Failed: %1$s (%2$s)"
 msgstr ""
 
 #: widgets/bew-elements-carousel-products.php:269
@@ -1316,7 +1363,7 @@ msgstr ""
 msgid "Filter By"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:98
+#: widgets/bew-elements-blog.php:94
 msgid "Fit Rows"
 msgstr ""
 
@@ -1347,19 +1394,11 @@ msgid "Free"
 msgstr ""
 
 #. %s: link to Google AI Studio
-#: admin/ai-provider-types.php:35
+#: admin/ai-provider-types.php:33
 #, php-format
 msgid ""
 "Free to use, no card required (Gemini Flash models, rate-limited). You can "
 "get your API Keys in your %s."
-msgstr ""
-
-#. %s: link to the Groq console API keys page
-#: admin/ai-provider-types.php:100
-#, php-format
-msgid ""
-"Free to use, no card required, across their full model catalog (rate-limited)"
-". Get your API key from your %s."
 msgstr ""
 
 #: widgets/bew-elements-contact-form-7.php:342
@@ -1374,7 +1413,7 @@ msgstr ""
 msgid "Gap Between Icons"
 msgstr ""
 
-#: admin/partials/page-settings.php:244
+#: admin/partials/page-settings.php:245
 msgid "General"
 msgstr ""
 
@@ -1390,17 +1429,17 @@ msgstr ""
 msgid "Get BEW Pro to access advanced AI features."
 msgstr ""
 
-#: admin/partials/page-info.php:119
+#: admin/partials/page-info.php:93
 msgid ""
 "Get community help, find solutions, & connect with the BEW community. BEW "
 "Pro users can submit a support ticket directly to our core support team."
 msgstr ""
 
-#: admin/partials/page-info.php:118
+#: admin/partials/page-info.php:92
 msgid "Get Priority Support Access"
 msgstr ""
 
-#: admin/partials/page-info.php:112
+#: admin/partials/page-info.php:86
 msgid "Get Service"
 msgstr ""
 
@@ -1412,7 +1451,7 @@ msgstr ""
 msgid "Get the most from BEW with the Bosa theme."
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:750
+#: bosa-elementor-for-woocommerce.php:755
 msgid "Get WooCommerce"
 msgstr ""
 
@@ -1424,32 +1463,24 @@ msgstr ""
 msgid "Go Pro"
 msgstr ""
 
-#: admin/ai-provider-types.php:32
+#: admin/ai-provider-types.php:30
 msgid "Google"
 msgstr ""
 
-#: admin/ai-provider-types.php:36
+#: admin/ai-provider-types.php:34
 msgid "Google AI Studio ↗"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:68
+#: widgets/bew-elements-blog.php:64
 msgid "Grid Columns"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:380
+#: widgets/bew-elements-blog.php:376
 msgid "Grid Item"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:94
+#: widgets/bew-elements-blog.php:90
 msgid "Grid Style"
-msgstr ""
-
-#: admin/ai-provider-types.php:97
-msgid "Groq"
-msgstr ""
-
-#: admin/ai-provider-types.php:101
-msgid "GroqCloud Console ↗"
 msgstr ""
 
 #: inc/template-library/inc/class-template-library.php:69
@@ -1460,9 +1491,9 @@ msgstr ""
 msgid "Headers"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:269 widgets/bew-elements-blog.php:280
-#: widgets/bew-elements-blog.php:291 widgets/bew-elements-blog.php:302
-#: widgets/bew-elements-blog.php:313 widgets/bew-elements-blog.php:337
+#: widgets/bew-elements-blog.php:265 widgets/bew-elements-blog.php:276
+#: widgets/bew-elements-blog.php:287 widgets/bew-elements-blog.php:298
+#: widgets/bew-elements-blog.php:309 widgets/bew-elements-blog.php:333
 #: widgets/bew-elements-categories-list.php:127
 #: widgets/bew-elements-categories.php:156
 #: widgets/bew-elements-contact-form-7.php:72
@@ -1496,8 +1527,8 @@ msgid "Horizontal Offset"
 msgstr ""
 
 #: inc/bew-common.php:657 inc/bew-common.php:1042 inc/bew-common.php:1119
-#: widgets/bew-elements-blog.php:491 widgets/bew-elements-blog.php:568
-#: widgets/bew-elements-blog.php:802
+#: widgets/bew-elements-blog.php:487 widgets/bew-elements-blog.php:564
+#: widgets/bew-elements-blog.php:798
 #: widgets/bew-elements-carousel-products.php:512
 #: widgets/bew-elements-carousel-products.php:732
 #: widgets/bew-elements-cart.php:148 widgets/bew-elements-cart.php:311
@@ -1532,8 +1563,8 @@ msgstr ""
 msgid "Hover Border Color"
 msgstr ""
 
-#: inc/bew-common.php:131 widgets/bew-elements-blog.php:645
-#: widgets/bew-elements-blog.php:665
+#: inc/bew-common.php:131 widgets/bew-elements-blog.php:641
+#: widgets/bew-elements-blog.php:661
 #: widgets/bew-elements-carousel-products.php:422
 #: widgets/bew-elements-carousel-products.php:596
 #: widgets/bew-elements-carousel-products.php:614
@@ -1605,7 +1636,7 @@ msgstr ""
 msgid "Icon Position"
 msgstr ""
 
-#: inc/bew-common.php:974 widgets/bew-elements-blog.php:707
+#: inc/bew-common.php:974 widgets/bew-elements-blog.php:703
 #: widgets/bew-elements-carousel-products.php:362
 #: widgets/bew-elements-cart.php:97 widgets/bew-elements-dropdown-nav.php:217
 #: widgets/bew-elements-my-account.php:75 widgets/bew-elements-search.php:270
@@ -1615,21 +1646,21 @@ msgstr ""
 msgid "Icon Size"
 msgstr ""
 
-#: inc/bew-common.php:548 widgets/bew-elements-blog.php:741
+#: inc/bew-common.php:548 widgets/bew-elements-blog.php:737
 msgid "Icon Spacing"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:210
+#: widgets/bew-elements-blog.php:206
 msgid "ID"
 msgstr ""
 
-#: admin/partials/page-info.php:128
+#: admin/partials/page-info.php:101
 msgid ""
 "If you love BEW, please leave a 5-star rating to help other users discover "
 "it."
 msgstr ""
 
-#: widgets/bew-elements-blog.php:521
+#: widgets/bew-elements-blog.php:517
 #: widgets/bew-elements-carousel-products.php:465
 #: widgets/bew-elements-categories-list.php:258
 #: widgets/bew-elements-categories.php:225
@@ -1639,11 +1670,11 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:1094 admin/partials/page-settings.php:100
+#: bosa-elementor-for-woocommerce.php:1099 admin/partials/page-settings.php:101
 msgid "Image Carousel"
 msgstr ""
 
-#: admin/partials/page-settings.php:377
+#: admin/partials/page-settings.php:378
 msgid "Image Generator"
 msgstr ""
 
@@ -1651,7 +1682,7 @@ msgstr ""
 msgid "Image Position"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:255
+#: widgets/bew-elements-blog.php:251
 #: widgets/bew-elements-categories-list.php:62
 #: widgets/bew-elements-categories-list.php:266
 #: widgets/bew-elements-categories.php:62
@@ -1663,26 +1694,8 @@ msgctxt "Image Size Control"
 msgid "Full"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:220
+#: widgets/bew-elements-blog.php:216
 msgid "Include Categories"
-msgstr ""
-
-#. %s: link to the Mistral console API keys page
-#: admin/ai-provider-types.php:51
-#, php-format
-msgid ""
-"Includes a rate-limited free tier for evaluation. Beyond that, you will use "
-"the same balance you already have with Mistral -- BEW AI never adds an extra "
-"charge on top. Get your API key from your %s."
-msgstr ""
-
-#. %s: link to the OpenRouter API keys page
-#: admin/ai-provider-types.php:43
-#, php-format
-msgid ""
-"Includes free models with no card required. For paid models, you will use "
-"the same OpenRouter balance you already top up -- BEW AI never adds an extra "
-"charge on top. Get your API key from your %s."
 msgstr ""
 
 #: widgets/bew-elements-carousel-products.php:67
@@ -1707,11 +1720,11 @@ msgstr ""
 
 #: inc/template-library/admin/class-editor-prompt.php:71
 #: inc/template-library/admin/class-editor-prompt.php:135
-#: inc/template-library/elementor/class-modal.php:166
+#: inc/template-library/elementor/class-modal.php:168
 msgid "Install & Activate"
 msgstr ""
 
-#: admin/partials/page-settings.php:219
+#: admin/partials/page-settings.php:220
 msgid "Install and activate WooCommerce to use these widgets."
 msgstr ""
 
@@ -1719,7 +1732,7 @@ msgstr ""
 msgid "Install Bosa"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:338
+#: bosa-elementor-for-woocommerce.php:343
 msgid "Install Elementor"
 msgstr ""
 
@@ -1727,21 +1740,21 @@ msgstr ""
 msgid "Install the plugin to display the full widget."
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:744
+#: bosa-elementor-for-woocommerce.php:749
 msgid "Install WooCommerce"
 msgstr ""
 
-#: admin/class-bew-system-status.php:156
+#: admin/class-bew-system-status.php:188
 msgid "Installed but inactive"
 msgstr ""
 
 #: inc/template-library/admin/class-editor-prompt.php:70
-#: inc/template-library/elementor/class-modal.php:168
+#: inc/template-library/elementor/class-modal.php:170
 msgid "Installed ✓"
 msgstr ""
 
 #: inc/template-library/admin/class-editor-prompt.php:69
-#: inc/template-library/elementor/class-modal.php:167
+#: inc/template-library/elementor/class-modal.php:169
 msgid "Installing…"
 msgstr ""
 
@@ -1758,11 +1771,11 @@ msgstr ""
 msgid "Invalid history owner"
 msgstr ""
 
-#: inc/template-library/inc/class-remote-client.php:274
+#: inc/template-library/inc/class-remote-client.php:459
 msgid "Invalid JSON from the remote template service."
 msgstr ""
 
-#: inc/template-library/api/class-api.php:195
+#: inc/template-library/api/class-api.php:212
 msgid "Invalid kit ID."
 msgstr ""
 
@@ -1774,15 +1787,15 @@ msgstr ""
 msgid "Invalid plugin slug."
 msgstr ""
 
-#: admin/class-bew-ajax.php:283 admin/class-bew-ajax.php:580
+#: admin/class-bew-ajax.php:283 admin/class-bew-ajax.php:587
 msgid "Invalid provider ID"
 msgstr ""
 
-#: admin/class-bew-ajax.php:209 admin/class-bew-ajax.php:494
+#: admin/class-bew-ajax.php:209 admin/class-bew-ajax.php:501
 msgid "Invalid provider type"
 msgstr ""
 
-#: inc/template-library/inc/class-remote-client.php:288
+#: inc/template-library/inc/class-remote-client.php:474
 msgid "Invalid response from the remote template service."
 msgstr ""
 
@@ -1791,7 +1804,7 @@ msgstr ""
 msgid "Invalid template ID."
 msgstr ""
 
-#: admin/class-bew-ajax.php:606
+#: admin/class-bew-ajax.php:613
 msgid "Invalid version specified"
 msgstr ""
 
@@ -1810,12 +1823,12 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:842 widgets/bew-elements-grid-products.php:835
+#: widgets/bew-elements-blog.php:838 widgets/bew-elements-grid-products.php:835
 #: widgets/bew-elements-products.php:845
 msgid "Item Size"
 msgstr ""
 
-#: inc/bew-common.php:169 widgets/bew-elements-blog.php:860
+#: inc/bew-common.php:169 widgets/bew-elements-blog.php:856
 #: widgets/bew-elements-grid-products.php:853
 #: widgets/bew-elements-products.php:863
 msgid "Item Spacing"
@@ -1833,7 +1846,7 @@ msgstr ""
 msgid "Kit"
 msgstr ""
 
-#: inc/template-library/elementor/class-modal.php:172
+#: inc/template-library/elementor/class-modal.php:174
 #: inc/template-library/inc/class-template-library.php:68
 msgid "Kits"
 msgstr ""
@@ -1867,18 +1880,18 @@ msgid ""
 "editor."
 msgstr ""
 
-#: admin/notices/theme-notice.php:118 admin/partials/page-info.php:71
+#: admin/notices/theme-notice.php:118 admin/partials/page-info.php:59
 #: admin/partials/page-products.php:44 admin/partials/page-products.php:55
 #: admin/partials/page-products.php:92
 msgid "Learn More"
 msgstr ""
 
-#: admin/partials/page-info.php:129
+#: admin/partials/page-info.php:102
 msgid "Leave Rating"
 msgstr ""
 
 #: inc/bew-common.php:485 inc/bew-common.php:765
-#: widgets/bew-elements-blog.php:113 widgets/bew-elements-blog.php:139
+#: widgets/bew-elements-blog.php:109 widgets/bew-elements-blog.php:135
 #: widgets/bew-elements-carousel-products.php:82
 #: widgets/bew-elements-categories-list.php:317
 #: widgets/bew-elements-categories.php:76
@@ -1905,11 +1918,11 @@ msgstr ""
 msgid "Load a saved preset"
 msgstr ""
 
-#: admin/partials/page-settings.php:471
+#: admin/partials/page-settings.php:472
 msgid "Load Models"
 msgstr ""
 
-#: admin/class-bew-admin.php:215
+#: admin/class-bew-admin.php:226
 msgid "Load models and choose one before adding this provider."
 msgstr ""
 
@@ -1921,7 +1934,7 @@ msgstr ""
 msgid "Loader Source"
 msgstr ""
 
-#: admin/class-bew-admin.php:210 admin/class-bew-ai-editor.php:123
+#: admin/class-bew-admin.php:221 admin/class-bew-ai-editor.php:123
 #: inc/template-library/elementor/class-modal.php:160
 msgid "Loading…"
 msgstr ""
@@ -1947,7 +1960,7 @@ msgstr ""
 msgid "Margin"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:99
+#: widgets/bew-elements-blog.php:95
 msgid "Masonry"
 msgstr ""
 
@@ -1989,7 +2002,7 @@ msgstr ""
 msgid "Memory limit"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:212
+#: widgets/bew-elements-blog.php:208
 #: widgets/bew-elements-carousel-products.php:288
 #: widgets/bew-elements-grid-products.php:302
 #: widgets/bew-elements-products-list.php:287
@@ -2001,7 +2014,7 @@ msgstr ""
 msgid "Menu Width"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:693
+#: widgets/bew-elements-blog.php:689
 msgid "Meta"
 msgstr ""
 
@@ -2021,19 +2034,11 @@ msgstr ""
 msgid "Missing preset id"
 msgstr ""
 
-#: admin/ai-provider-types.php:48
-msgid "Mistral"
-msgstr ""
-
-#: admin/ai-provider-types.php:52
-msgid "Mistral Console ↗"
-msgstr ""
-
-#: admin/class-bew-ai-editor.php:87 admin/partials/page-settings.php:468
+#: admin/class-bew-ai-editor.php:87 admin/partials/page-settings.php:469
 msgid "Model"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:207
+#: widgets/bew-elements-blog.php:203
 msgid "Modified"
 msgstr ""
 
@@ -2041,7 +2046,7 @@ msgstr ""
 msgid "Module settings saved"
 msgstr ""
 
-#: admin/partials/page-settings.php:48 admin/partials/page-settings.php:312
+#: admin/partials/page-settings.php:49 admin/partials/page-settings.php:313
 msgid "Modules"
 msgstr ""
 
@@ -2049,20 +2054,24 @@ msgstr ""
 msgid "My Account"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:206
+#: widgets/bew-elements-blog.php:202
 #: widgets/bew-elements-categories-list.php:140
-#: widgets/bew-elements-categories.php:169 admin/partials/page-settings.php:444
-#: admin/partials/page-settings.php:487
+#: widgets/bew-elements-categories.php:169 admin/partials/page-settings.php:445
+#: admin/partials/page-settings.php:488
 msgid "Name"
 msgstr ""
 
-#: admin/partials/page-info.php:111
+#: admin/partials/page-pro-info.php:80
+msgid "Need an Earlier BEW Pro Version?"
+msgstr ""
+
+#: admin/partials/page-info.php:85
 msgid ""
 "Need custom modifications? Get in touch with our team for professional "
 "customization services."
 msgstr ""
 
-#: admin/partials/page-info.php:101
+#: admin/partials/page-info.php:75
 msgid "Need More Features?"
 msgstr ""
 
@@ -2081,8 +2090,8 @@ msgid "Next"
 msgstr ""
 
 #: inc/bew-common.php:855 inc/bew-common.php:884 inc/bew-common.php:914
-#: inc/bew-common.php:946 widgets/bew-elements-blog.php:104
-#: widgets/bew-elements-blog.php:130 widgets/bew-elements-blog.php:364
+#: inc/bew-common.php:946 widgets/bew-elements-blog.php:100
+#: widgets/bew-elements-blog.php:126 widgets/bew-elements-blog.php:360
 #: widgets/bew-elements-carousel-products.php:65
 #: widgets/bew-elements-carousel-products.php:67
 #: widgets/bew-elements-carousel-products.php:71
@@ -2119,7 +2128,7 @@ msgstr ""
 msgid "No %s found."
 msgstr ""
 
-#: admin/class-bew-admin.php:209 admin/partials/page-settings.php:497
+#: admin/class-bew-admin.php:220 admin/partials/page-settings.php:498
 msgid "No AI providers connected yet."
 msgstr ""
 
@@ -2134,12 +2143,12 @@ msgid ""
 "there are product categories."
 msgstr ""
 
-#: admin/class-bew-ajax.php:338
+#: admin/class-bew-ajax.php:345
 msgid "No eligible fields selected"
 msgstr ""
 
 #. %s: link to the OpenAI API keys page
-#: admin/ai-provider-types.php:59
+#: admin/ai-provider-types.php:41
 #, php-format
 msgid ""
 "No free API tier -- a ChatGPT Plus subscription does not cover this. But you "
@@ -2148,21 +2157,12 @@ msgid ""
 msgstr ""
 
 #. %s: link to the Anthropic API keys page
-#: admin/ai-provider-types.php:67
+#: admin/ai-provider-types.php:49
 #, php-format
 msgid ""
 "No free API tier -- a Claude Pro subscription does not cover this. But you "
 "will use the same API balance you already pay for -- BEW AI never adds an "
 "extra charge on top. You can get your API Keys in your %s."
-msgstr ""
-
-#. %s: link to the Replicate API tokens page
-#: admin/ai-provider-types.php:75
-#, php-format
-msgid ""
-"No free tier -- pay-per-run. But you will use the same balance you already "
-"pay for -- BEW AI never adds an extra charge on top. Get your API token from "
-"your %s."
 msgstr ""
 
 #: admin/class-bew-ai-editor.php:109
@@ -2195,8 +2195,8 @@ msgid "None"
 msgstr ""
 
 #: inc/bew-common.php:630 inc/bew-common.php:1020 inc/bew-common.php:1097
-#: widgets/bew-elements-blog.php:392 widgets/bew-elements-blog.php:533
-#: widgets/bew-elements-blog.php:787
+#: widgets/bew-elements-blog.php:388 widgets/bew-elements-blog.php:529
+#: widgets/bew-elements-blog.php:783
 #: widgets/bew-elements-carousel-products.php:477
 #: widgets/bew-elements-carousel-products.php:710
 #: widgets/bew-elements-cart.php:113 widgets/bew-elements-cart.php:292
@@ -2232,7 +2232,11 @@ msgstr ""
 msgid "Not active"
 msgstr ""
 
-#: admin/class-bew-system-status.php:157
+#: admin/class-bew-system-status.php:97
+msgid "Not checked yet (open the Template Library in Elementor)"
+msgstr ""
+
+#: admin/class-bew-system-status.php:189
 msgid "Not installed"
 msgstr ""
 
@@ -2254,7 +2258,7 @@ msgid "Nothing to show history for yet."
 msgstr ""
 
 #. 1: opening <strong><a> tags linking to the Store Hub demo, 2: closing </a></strong> tags, 3: opening <strong><a> tags linking to the Store Hub Pro demo, 4: closing </a></strong> tags, 5: opening <strong> tags linking to the Template Library, 6: closing </strong> tags
-#: admin/partials/page-settings.php:293
+#: admin/partials/page-settings.php:294
 #, php-format
 msgid ""
 "Notice: All existing Free & Pro templates previews have been moved to "
@@ -2294,7 +2298,7 @@ msgstr ""
 msgid "Offset"
 msgstr ""
 
-#: admin/class-bew-system-status.php:119
+#: admin/class-bew-system-status.php:151
 msgid "OK"
 msgstr ""
 
@@ -2316,7 +2320,7 @@ msgstr ""
 msgid "Only Top Level"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:540 widgets/bew-elements-blog.php:575
+#: widgets/bew-elements-blog.php:536 widgets/bew-elements-blog.php:571
 #: widgets/bew-elements-carousel-products.php:484
 #: widgets/bew-elements-carousel-products.php:519
 #: widgets/bew-elements-categories.php:244
@@ -2336,6 +2340,10 @@ msgstr ""
 msgid "Open AI Integration Settings"
 msgstr ""
 
+#: admin/partials/page-info.php:50
+msgid "Open BEW Pro Info"
+msgstr ""
+
 #: widgets/bew-elements-cart.php:82
 msgid "Open Cart on Add to Cart"
 msgstr ""
@@ -2349,27 +2357,19 @@ msgstr ""
 msgid "Open Preview Changes to View."
 msgstr ""
 
-#: admin/ai-provider-types.php:56
+#: admin/ai-provider-types.php:38
 msgid "OpenAI"
 msgstr ""
 
-#: admin/ai-provider-types.php:60
+#: admin/ai-provider-types.php:42
 msgid "OpenAI Account ↗"
 msgstr ""
 
-#: admin/ai-provider-types.php:40
-msgid "OpenRouter"
-msgstr ""
-
-#: admin/ai-provider-types.php:44
-msgid "OpenRouter Account ↗"
-msgstr ""
-
-#: admin/partials/page-settings.php:450
+#: admin/partials/page-settings.php:451
 msgid "Optional label, e.g. \"Main OpenAI Key\""
 msgstr ""
 
-#: widgets/bew-elements-blog.php:185
+#: widgets/bew-elements-blog.php:181
 #: widgets/bew-elements-carousel-products.php:296
 #: widgets/bew-elements-categories-list.php:151
 #: widgets/bew-elements-categories.php:180
@@ -2379,7 +2379,7 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:199
+#: widgets/bew-elements-blog.php:195
 #: widgets/bew-elements-carousel-products.php:278
 #: widgets/bew-elements-categories-list.php:136
 #: widgets/bew-elements-categories.php:165
@@ -2389,7 +2389,7 @@ msgstr ""
 msgid "Order By"
 msgstr ""
 
-#: admin/class-bew-admin.php:101 admin/class-bew-admin.php:102
+#: admin/class-bew-admin.php:112 admin/class-bew-admin.php:113
 #: admin/partials/page-products.php:24
 msgid "Our Products"
 msgstr ""
@@ -2404,19 +2404,19 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: inc/template-library/elementor/class-modal.php:173
+#: inc/template-library/elementor/class-modal.php:175
 #: inc/template-library/inc/class-template-library.php:66
 msgid "Pages"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:130 widgets/bew-elements-blog.php:767
+#: widgets/bew-elements-blog.php:126 widgets/bew-elements-blog.php:763
 #: widgets/bew-elements-grid-products.php:48
 #: widgets/bew-elements-grid-products.php:762
 #: widgets/bew-elements-products.php:44 widgets/bew-elements-products.php:770
 msgid "Pagination"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:135 widgets/bew-elements-grid-products.php:53
+#: widgets/bew-elements-blog.php:131 widgets/bew-elements-grid-products.php:53
 #: widgets/bew-elements-products.php:49
 msgid "Pagination Position"
 msgstr ""
@@ -2428,23 +2428,6 @@ msgstr ""
 
 #: admin/partials/tab-system-status.php:63
 msgid "Paste this into your support request so we can help faster."
-msgstr ""
-
-#: admin/ai-provider-types.php:88
-msgid "Perplexity"
-msgstr ""
-
-#: admin/ai-provider-types.php:93
-msgid "Perplexity Account ↗"
-msgstr ""
-
-#. %s: link to the Perplexity account/signup page
-#: admin/ai-provider-types.php:92
-#, php-format
-msgid ""
-"Perplexity.ai is a paid service ($10 free credit on signup) -- beyond that, "
-"you will use the same balance you already pay for and BEW AI never adds an "
-"extra charge on top. You can get your API Keys in your %s."
 msgstr ""
 
 #: admin/class-bew-system-status.php:44
@@ -2473,7 +2456,7 @@ msgid ""
 "without spaces."
 msgstr ""
 
-#: widgets/bew-elements-contact-form-7.php:493
+#: widgets/bew-elements-contact-form-7.php:499
 msgid "Please verify that Contact Form 7 plugin is active."
 msgstr ""
 
@@ -2511,7 +2494,7 @@ msgstr ""
 msgid "Position"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:175
+#: widgets/bew-elements-blog.php:171
 msgid "Post Type"
 msgstr ""
 
@@ -2573,7 +2556,7 @@ msgstr ""
 msgid "Pro"
 msgstr ""
 
-#: admin/partials/page-settings.php:392
+#: admin/partials/page-settings.php:393
 msgid "Products Generator"
 msgstr ""
 
@@ -2585,17 +2568,17 @@ msgstr ""
 msgid "Products to Scroll"
 msgstr ""
 
-#: admin/class-bew-ai-editor.php:86 admin/partials/page-settings.php:434
-#: admin/partials/page-settings.php:488
+#: admin/class-bew-ai-editor.php:86 admin/partials/page-settings.php:435
+#: admin/partials/page-settings.php:489
 msgid "Provider"
 msgstr ""
 
-#: admin/class-bew-ajax.php:297 admin/class-bew-ajax.php:589
+#: admin/class-bew-ajax.php:304 admin/class-bew-ajax.php:596
 msgid "Provider not found"
 msgstr ""
 
 #. %d: HTTP status code
-#: admin/ai-provider-types.php:167
+#: admin/ai-provider-types.php:115
 msgid "Provider returned HTTP %d."
 msgstr ""
 
@@ -2604,7 +2587,7 @@ msgid ""
 "Providing clear guidance helps AI match your intended tone and direction."
 msgstr ""
 
-#: widgets/bew-elements-blog.php:167
+#: widgets/bew-elements-blog.php:163
 #: widgets/bew-elements-carousel-products.php:106
 #: widgets/bew-elements-categories-list.php:74
 #: widgets/bew-elements-categories.php:103
@@ -2614,7 +2597,7 @@ msgstr ""
 msgid "Query"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:209
+#: widgets/bew-elements-blog.php:205
 #: widgets/bew-elements-carousel-products.php:287
 #: widgets/bew-elements-grid-products.php:301
 #: widgets/bew-elements-products-list.php:286
@@ -2622,13 +2605,13 @@ msgstr ""
 msgid "Random"
 msgstr ""
 
-#: admin/ai-provider-types.php:159
+#: admin/ai-provider-types.php:107
 msgid ""
 "Rate limit or quota reached for this API key. Wait a moment and try again, "
 "or check your usage on the provider's dashboard."
 msgstr ""
 
-#: admin/partials/page-info.php:127
+#: admin/partials/page-info.php:100
 msgid "Rate This Plugin"
 msgstr ""
 
@@ -2652,17 +2635,17 @@ msgstr ""
 msgid "Rating"
 msgstr ""
 
-#: admin/partials/page-info.php:80
+#: admin/partials/page-info.php:68
 msgid "Read Docs"
 msgstr ""
 
-#: admin/partials/page-info.php:79
+#: admin/partials/page-info.php:67
 msgid ""
 "Read our comprehensive documentation to learn how to use all features of the "
 "plugin."
 msgstr ""
 
-#: admin/partials/page-settings.php:327
+#: admin/partials/page-settings.php:328
 msgid "Reading Progressbar"
 msgstr ""
 
@@ -2675,22 +2658,22 @@ msgid "Regenerate"
 msgstr ""
 
 #. %s: version number
-#: admin/partials/page-settings.php:563
+#: admin/partials/page-settings.php:581
 #, php-format
 msgid "Reinstall v%s"
 msgstr ""
 
 #. %d: HTTP status code
-#: inc/template-library/inc/class-remote-client.php:264
+#: inc/template-library/inc/class-remote-client.php:448
 msgid "Remote service returned status %d."
 msgstr ""
 
 #. %d: HTTP status code
-#: inc/template-library/inc/class-remote-client.php:150
+#: inc/template-library/inc/class-remote-client.php:222
 msgid "Remote service returned unexpected status code: %d"
 msgstr ""
 
-#: admin/class-bew-admin.php:207
+#: admin/class-bew-admin.php:218
 msgid "Remove this AI provider?"
 msgstr ""
 
@@ -2698,30 +2681,22 @@ msgstr ""
 msgid "Rename this preset"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:567
+#: bosa-elementor-for-woocommerce.php:572
 msgid "Renew License"
 msgstr ""
 
-#: admin/partials/page-info.php:93
+#: admin/partials/page-pro-info.php:57
 msgid ""
 "Renew to add Pro widgets, modules, templates & AI content in the editor "
 "again, and to keep getting updates and priority support."
 msgstr ""
 
-#: admin/partials/page-info.php:90 admin/partials/page-settings.php:587
+#: admin/partials/page-pro-info.php:54 admin/partials/page-settings.php:605
 msgid "Renew Your License"
 msgstr ""
 
-#: admin/partials/page-settings.php:387
+#: admin/partials/page-settings.php:388
 msgid "Repeater Generator"
-msgstr ""
-
-#: admin/ai-provider-types.php:72
-msgid "Replicate"
-msgstr ""
-
-#: admin/ai-provider-types.php:76
-msgid "Replicate Account ↗"
 msgstr ""
 
 #. %s: comma-separated widget names
@@ -2730,7 +2705,7 @@ msgstr ""
 msgid "Required by: %s"
 msgstr ""
 
-#: inc/template-library/elementor/class-modal.php:164
+#: inc/template-library/elementor/class-modal.php:166
 msgid "Required Plugins"
 msgstr ""
 
@@ -2754,7 +2729,7 @@ msgid "Restored."
 msgstr ""
 
 #: inc/bew-common.php:493 inc/bew-common.php:766
-#: widgets/bew-elements-blog.php:121 widgets/bew-elements-blog.php:147
+#: widgets/bew-elements-blog.php:117 widgets/bew-elements-blog.php:143
 #: widgets/bew-elements-carousel-products.php:90
 #: widgets/bew-elements-categories-list.php:325
 #: widgets/bew-elements-categories.php:84
@@ -2768,21 +2743,21 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
-#: admin/class-bew-ajax.php:671
+#: admin/class-bew-ajax.php:678
 msgid "Rollback failed. Please try again."
 msgstr ""
 
 #. %s: minimum version
-#: admin/class-bew-ajax.php:613
+#: admin/class-bew-ajax.php:620
 #, php-format
 msgid "Rollback is only supported for version %s and above"
 msgstr ""
 
-#: admin/partials/page-settings.php:556
+#: admin/partials/page-settings.php:574
 msgid "Rollback to Previous Version"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:450
+#: widgets/bew-elements-blog.php:446
 #: widgets/bew-elements-categories-list.php:210
 #: widgets/bew-elements-grid-products.php:386
 #: widgets/bew-elements-products-list.php:371
@@ -2812,9 +2787,9 @@ msgstr ""
 msgid "Save as preset"
 msgstr ""
 
-#: admin/class-bew-admin.php:202 admin/partials/page-settings.php:267
-#: admin/partials/page-settings.php:306 admin/partials/page-settings.php:351
-#: admin/partials/page-settings.php:420
+#: admin/class-bew-admin.php:213 admin/partials/page-settings.php:268
+#: admin/partials/page-settings.php:307 admin/partials/page-settings.php:352
+#: admin/partials/page-settings.php:421
 msgid "Save Changes"
 msgstr ""
 
@@ -2826,11 +2801,11 @@ msgstr ""
 msgid "Saved presets"
 msgstr ""
 
-#: admin/class-bew-admin.php:204
+#: admin/class-bew-admin.php:215
 msgid "Saved!"
 msgstr ""
 
-#: admin/class-bew-admin.php:203
+#: admin/class-bew-admin.php:214
 msgid "Saving…"
 msgstr ""
 
@@ -2876,13 +2851,17 @@ msgstr ""
 msgid "Section"
 msgstr ""
 
-#: inc/template-library/elementor/class-modal.php:174
+#: inc/template-library/elementor/class-modal.php:176
 #: inc/template-library/inc/class-template-library.php:67
 msgid "Sections"
 msgstr ""
 
 #: inc/template-library/frontend/class-plugin-installer.php:29
 msgid "Security check failed."
+msgstr ""
+
+#: admin/partials/page-info.php:49
+msgid "See your BEW Pro license, version and changelog."
 msgstr ""
 
 #: admin/class-bew-ai-editor.php:100
@@ -2939,12 +2918,12 @@ msgstr ""
 msgid "Server"
 msgstr ""
 
-#: admin/class-bew-admin.php:217 admin/partials/page-settings.php:525
+#: admin/class-bew-admin.php:228 admin/partials/page-settings.php:529
 msgid "Set as Default"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:1019 admin/class-bew-admin.php:74
-#: admin/class-bew-admin.php:75
+#: bosa-elementor-for-woocommerce.php:1024 admin/class-bew-admin.php:85
+#: admin/class-bew-admin.php:86
 msgid "Settings"
 msgstr ""
 
@@ -2952,9 +2931,9 @@ msgstr ""
 msgid "Settings saved successfully"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:268 widgets/bew-elements-blog.php:279
-#: widgets/bew-elements-blog.php:290 widgets/bew-elements-blog.php:301
-#: widgets/bew-elements-blog.php:312 widgets/bew-elements-blog.php:336
+#: widgets/bew-elements-blog.php:264 widgets/bew-elements-blog.php:275
+#: widgets/bew-elements-blog.php:286 widgets/bew-elements-blog.php:297
+#: widgets/bew-elements-blog.php:308 widgets/bew-elements-blog.php:332
 #: widgets/bew-elements-carousel-products.php:51
 #: widgets/bew-elements-categories-list.php:126
 #: widgets/bew-elements-categories.php:155
@@ -2992,11 +2971,11 @@ msgstr ""
 msgid "Show on Click"
 msgstr ""
 
-#: widgets/bew-elements-site-logo.php:15 admin/partials/page-settings.php:76
+#: widgets/bew-elements-site-logo.php:15 admin/partials/page-settings.php:77
 msgid "Site Logo"
 msgstr ""
 
-#: admin/partials/page-settings.php:322
+#: admin/partials/page-settings.php:323
 msgid "Site Preloader"
 msgstr ""
 
@@ -3004,7 +2983,7 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: inc/template-library/elementor/class-modal.php:170
+#: inc/template-library/elementor/class-modal.php:172
 msgid "Skip & Import Anyway"
 msgstr ""
 
@@ -3025,7 +3004,7 @@ msgstr ""
 msgid "Small"
 msgstr ""
 
-#: admin/class-bew-admin.php:208 admin/class-bew-ai-editor.php:97
+#: admin/class-bew-admin.php:219 admin/class-bew-ai-editor.php:97
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -3062,7 +3041,7 @@ msgid ""
 "flexible."
 msgstr ""
 
-#: inc/template-library/elementor/class-modal.php:163
+#: inc/template-library/elementor/class-modal.php:165
 msgid "Stay tuned! More awesome templates coming soon."
 msgstr ""
 
@@ -3084,12 +3063,12 @@ msgid "Success"
 msgstr ""
 
 #. %s: version number
-#: admin/class-bew-ajax.php:680
+#: admin/class-bew-ajax.php:687
 #, php-format
 msgid "Successfully rolled back to version %s"
 msgstr ""
 
-#: inc/template-library/elementor/class-modal.php:162
+#: inc/template-library/elementor/class-modal.php:164
 msgid "Sync templates"
 msgstr ""
 
@@ -3097,7 +3076,7 @@ msgstr ""
 msgid "System info"
 msgstr ""
 
-#: admin/partials/page-settings.php:58 admin/partials/tab-system-status.php:14
+#: admin/partials/page-settings.php:59 admin/partials/tab-system-status.php:14
 msgid "System Status"
 msgstr ""
 
@@ -3108,13 +3087,17 @@ msgstr ""
 msgid "Tag Filter Rule"
 msgstr ""
 
-#: inc/template-library/elementor/class-source.php:119
+#: inc/template-library/elementor/class-source.php:124
 #: inc/template-library/frontend/class-importer.php:55
 msgid "Template data is corrupted."
 msgstr ""
 
-#: admin/partials/page-settings.php:279
+#: admin/partials/page-settings.php:280
 msgid "Template Library"
+msgstr ""
+
+#: admin/class-bew-system-status.php:93
+msgid "Template Library connection"
 msgstr ""
 
 #: inc/template-library/elementor/class-source.php:78
@@ -3122,11 +3105,16 @@ msgstr ""
 msgid "Template not found."
 msgstr ""
 
-#: admin/partials/page-settings.php:45 admin/partials/page-settings.php:273
+#: admin/partials/page-settings.php:46 admin/partials/page-settings.php:274
 msgid "Templates"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:1101 admin/partials/page-settings.php:106
+#: inc/template-library/elementor/class-modal.php:162
+msgid ""
+"Templates could not be loaded: this site could not reach the template server."
+msgstr ""
+
+#: bosa-elementor-for-woocommerce.php:1106 admin/partials/page-settings.php:107
 msgid "Testimonial Slider"
 msgstr ""
 
@@ -3165,17 +3153,17 @@ msgstr ""
 msgid "Text Color"
 msgstr ""
 
-#: admin/class-bew-ai-editor.php:81 admin/partials/page-settings.php:372
+#: admin/class-bew-ai-editor.php:81 admin/partials/page-settings.php:373
 msgid "Text Generator"
 msgstr ""
 
-#: admin/partials/page-info.php:46
+#: admin/partials/page-pro-info.php:37
 msgid ""
 "Thanks for going Pro! <strong>BEW Pro is now installed and ready to use."
 "</strong> We hope the following information will help and you enjoy using it!"
 msgstr ""
 
-#: admin/class-bew-ajax.php:447
+#: admin/class-bew-ajax.php:454
 msgid "The AI did not return usable text. Please try again."
 msgstr ""
 
@@ -3183,8 +3171,19 @@ msgstr ""
 msgid "The AI response could not be understood. Please try again."
 msgstr ""
 
-#: admin/ai-provider-types.php:163
+#: admin/ai-provider-types.php:111
 msgid "The provider is having issues right now. Please try again shortly."
+msgstr ""
+
+#: admin/partials/page-pro-info.php:86
+msgid ""
+"The rollback and changelog under BEW > Settings > Version Control are for "
+"the free BEW plugin."
+msgstr ""
+
+#. %d: HTTP status code
+#: inc/template-library/inc/class-remote-client.php:439
+msgid "The template server's firewall blocked this site's request (HTTP %d)."
 msgstr ""
 
 #: admin/partials/page-products.php:47
@@ -3201,13 +3200,13 @@ msgid ""
 "templates. Nothing here changes your settings."
 msgstr ""
 
-#: admin/ai-provider-types.php:161
+#: admin/ai-provider-types.php:109
 msgid ""
 "This API key was rejected. Check that it's correct and still active on the "
 "provider's dashboard."
 msgstr ""
 
-#: admin/partials/page-settings.php:591
+#: admin/partials/page-settings.php:609
 msgid ""
 "This is available in the Pro version. Unlock all premium widgets, templates, "
 "and features for your store."
@@ -3222,22 +3221,44 @@ msgstr ""
 msgid "This post is not a BEW Template Library template."
 msgstr ""
 
-#: admin/ai-text-generator.php:390
+#: admin/ai-text-generator.php:215
 msgid "This provider does not support text generation."
 msgstr ""
 
-#: inc/template-library/api/class-api.php:534
-#: inc/template-library/elementor/class-source.php:113
-#: inc/template-library/elementor/class-source.php:198
+#: admin/class-bew-ajax.php:292
+msgid ""
+"This provider is no longer supported. Connect Google, OpenAI or Anthropic "
+"instead."
+msgstr ""
+
+#. 1: free BEW version number, 2: opening link tag to the BEW Pro Info page, 3: closing link tag.
+#: admin/partials/page-settings.php:562
+#, php-format
+msgid ""
+"This rollback and changelog are for the free BEW plugin (version %1$s). For "
+"BEW Pro, see %2$sBEW Pro Info%3$s."
+msgstr ""
+
+#: admin/class-bew-system-status.php:114
+msgid ""
+"This server could not reach the template server. Send this System Status "
+"report to Bosa support."
+msgstr ""
+
+#: inc/template-library/api/class-api.php:560
+#: inc/template-library/elementor/class-source.php:118
+#: inc/template-library/elementor/class-source.php:203
 #: inc/template-library/frontend/class-importer.php:49
 msgid "This template has no Elementor data."
 msgstr ""
 
-#: inc/template-library/api/class-api.php:511
+#: inc/template-library/api/class-api.php:528
+#: inc/template-library/api/class-api.php:553
+#: inc/template-library/elementor/class-source.php:102
 msgid "This template requires BEW Pro."
 msgstr ""
 
-#: inc/template-library/elementor/class-modal.php:165
+#: inc/template-library/elementor/class-modal.php:167
 msgid ""
 "This template uses widgets from third-party plugins. Install them for the "
 "full design, or skip to import with placeholders."
@@ -3260,12 +3281,12 @@ msgstr ""
 msgid "This widget requires a plugin that is not installed or active."
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:268
+#: bosa-elementor-for-woocommerce.php:273
 msgid ""
 "This widget requires WooCommerce. Install and activate WooCommerce to use it."
 msgstr ""
 
-#: widgets/bew-elements-blog.php:205 widgets/bew-elements-blog.php:638
+#: widgets/bew-elements-blog.php:201 widgets/bew-elements-blog.php:634
 #: widgets/bew-elements-carousel-products.php:283
 #: widgets/bew-elements-carousel-products.php:589
 #: widgets/bew-elements-categories-list.php:299
@@ -3300,7 +3321,7 @@ msgstr ""
 msgid "Top"
 msgstr ""
 
-#: widgets/bew-elements-blog.php:601
+#: widgets/bew-elements-blog.php:597
 #: widgets/bew-elements-carousel-products.php:545
 #: widgets/bew-elements-categories.php:305
 #: widgets/bew-elements-grid-products.php:507
@@ -3326,20 +3347,16 @@ msgstr ""
 #: admin/class-bew-ajax.php:75 admin/class-bew-ajax.php:106
 #: admin/class-bew-ajax.php:135 admin/class-bew-ajax.php:164
 #: admin/class-bew-ajax.php:197 admin/class-bew-ajax.php:278
-#: admin/class-bew-ajax.php:313 admin/class-bew-ajax.php:328
-#: admin/class-bew-ajax.php:485 admin/class-bew-ajax.php:574
-#: admin/class-bew-ajax.php:601
+#: admin/class-bew-ajax.php:320 admin/class-bew-ajax.php:335
+#: admin/class-bew-ajax.php:492 admin/class-bew-ajax.php:581
+#: admin/class-bew-ajax.php:608
 msgid "Unauthorized access"
 msgstr ""
 
-#: admin/ai-provider-models.php:50 admin/ai-provider-models.php:108
-#: admin/ai-provider-models.php:154 admin/ai-provider-models.php:218
-#: admin/ai-provider-models.php:258 admin/ai-provider-models.php:315
-#: admin/ai-provider-models.php:356 admin/ai-text-generator.php:46
+#: admin/ai-provider-models.php:49 admin/ai-provider-models.php:107
+#: admin/ai-provider-models.php:153 admin/ai-text-generator.php:46
 #: admin/ai-text-generator.php:111 admin/ai-text-generator.php:151
-#: admin/ai-text-generator.php:187 admin/ai-text-generator.php:221
-#: admin/ai-text-generator.php:255 admin/ai-text-generator.php:289
-#: admin/ai-text-generator.php:323 admin/ai-text-generator.php:357
+#: admin/ai-text-generator.php:187
 msgid "Unexpected response from provider."
 msgstr ""
 
@@ -3365,20 +3382,20 @@ msgstr ""
 msgid "Update %s"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:569 admin/class-bew-ai-editor.php:104
+#: bosa-elementor-for-woocommerce.php:574 admin/class-bew-ai-editor.php:104
 #: admin/partials/page-products.php:79
 msgid "Upgrade Now"
 msgstr ""
 
-#: admin/class-bew-admin.php:89 admin/class-bew-admin.php:90
+#: admin/class-bew-admin.php:100 admin/class-bew-admin.php:101
 msgid "Upgrade to BEW Pro"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:1024 admin/partials/page-settings.php:590
+#: bosa-elementor-for-woocommerce.php:1029 admin/partials/page-settings.php:608
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: admin/partials/page-info.php:102
+#: admin/partials/page-info.php:76
 msgid ""
 "Upgrade to Pro & unlock premium widgets, modules, 3,000+ templates, & AI-"
 "powered Content Generation."
@@ -3389,16 +3406,16 @@ msgid "Using"
 msgstr ""
 
 #. %s: BEW version number, e.g. "2.1.3".
-#: admin/partials/components/component-version-eyebrow.php:17
+#: admin/partials/components/component-version-eyebrow.php:29
 #, php-format
 msgid "Version %s"
 msgstr ""
 
-#: admin/partials/page-settings.php:61 admin/partials/page-settings.php:551
+#: admin/partials/page-settings.php:62 admin/partials/page-settings.php:555
 msgid "Version Control"
 msgstr ""
 
-#: admin/class-bew-ajax.php:629
+#: admin/class-bew-ajax.php:636
 msgid "Version not found on WordPress.org"
 msgstr ""
 
@@ -3428,11 +3445,11 @@ msgstr ""
 msgid "VIEW DEMO"
 msgstr ""
 
-#: admin/partials/page-settings.php:283
+#: admin/partials/page-settings.php:284
 msgid "VIEW DEMOS"
 msgstr ""
 
-#: admin/partials/page-info.php:61
+#: admin/partials/page-info.php:40
 msgid "View Details"
 msgstr ""
 
@@ -3440,7 +3457,7 @@ msgstr ""
 msgid "View history for this field"
 msgstr ""
 
-#: admin/partials/page-info.php:103
+#: admin/partials/page-info.php:77
 msgid "View Pricing"
 msgstr ""
 
@@ -3448,23 +3465,23 @@ msgstr ""
 msgid "Visit Author Page"
 msgstr ""
 
-#: admin/partials/page-info.php:120
+#: admin/partials/page-info.php:94
 msgid "Visit Support Center"
 msgstr ""
 
-#: admin/class-bew-system-status.php:123 inc/bew-common.php:438
+#: admin/class-bew-system-status.php:155 inc/bew-common.php:438
 msgid "Warning"
 msgstr ""
 
-#: admin/partials/page-settings.php:569
+#: admin/partials/page-settings.php:587
 msgid "Warning: Please backup your database before making the rollback."
 msgstr ""
 
-#: admin/partials/page-info.php:29
+#: admin/partials/page-info.php:23
 msgid "Welcome to BEW - Elementor Addons, Templates & AI Builder"
 msgstr ""
 
-#: admin/partials/page-info.php:27
+#: admin/partials/page-pro-info.php:29
 msgid "Welcome to BEW Pro - Premium Elementor Addons, Templates & AI Builder"
 msgstr ""
 
@@ -3472,7 +3489,7 @@ msgstr ""
 msgid "Widget settings saved"
 msgstr ""
 
-#: admin/partials/page-settings.php:42 admin/partials/page-settings.php:67
+#: admin/partials/page-settings.php:43 admin/partials/page-settings.php:68
 msgid "Widgets"
 msgstr ""
 
@@ -3493,112 +3510,112 @@ msgstr ""
 msgid "Wishlist Label Tooltip"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:1079
+#: bosa-elementor-for-woocommerce.php:1084
 msgid "Woo - Grid Carousel"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:1058
+#: bosa-elementor-for-woocommerce.php:1063
 msgid "Woo - Hot Deals"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:1065
+#: bosa-elementor-for-woocommerce.php:1070
 msgid "Woo - Product Slider"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:1072
+#: bosa-elementor-for-woocommerce.php:1077
 msgid "Woo - Product Tabs"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:1086
+#: bosa-elementor-for-woocommerce.php:1091
 msgid "Woo - Products Accordion"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:604
+#: bosa-elementor-for-woocommerce.php:609
 #: widgets/bew-elements-carousel-products.php:16
-#: admin/partials/page-settings.php:128
+#: admin/partials/page-settings.php:129
 msgid "Woo Archive Carousel"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:597 widgets/bew-elements-products.php:16
-#: admin/partials/page-settings.php:122
+#: bosa-elementor-for-woocommerce.php:602 widgets/bew-elements-products.php:16
+#: admin/partials/page-settings.php:123
 msgid "Woo Archive Products"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:639 widgets/bew-elements-cart.php:46
-#: admin/partials/page-settings.php:158
+#: bosa-elementor-for-woocommerce.php:644 widgets/bew-elements-cart.php:46
+#: admin/partials/page-settings.php:159
 msgid "Woo Cart"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:618
-#: widgets/bew-elements-categories.php:16 admin/partials/page-settings.php:140
+#: bosa-elementor-for-woocommerce.php:623
+#: widgets/bew-elements-categories.php:16 admin/partials/page-settings.php:141
 msgid "Woo Categories"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:625
+#: bosa-elementor-for-woocommerce.php:630
 #: widgets/bew-elements-categories-list.php:16
-#: admin/partials/page-settings.php:146
+#: admin/partials/page-settings.php:147
 msgid "Woo Categories List"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:689 admin/partials/page-settings.php:201
+#: bosa-elementor-for-woocommerce.php:694 admin/partials/page-settings.php:202
 msgid "Woo Grid Carousel"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:590
+#: bosa-elementor-for-woocommerce.php:595
 #: widgets/bew-elements-grid-products.php:16
-#: admin/partials/page-settings.php:116
+#: admin/partials/page-settings.php:117
 msgid "Woo Grid Products"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:668 admin/partials/page-settings.php:183
+#: bosa-elementor-for-woocommerce.php:673 admin/partials/page-settings.php:184
 msgid "Woo Hot Deals"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:646
-#: widgets/bew-elements-my-account.php:16 admin/partials/page-settings.php:164
+#: bosa-elementor-for-woocommerce.php:651
+#: widgets/bew-elements-my-account.php:16 admin/partials/page-settings.php:165
 msgid "Woo My Account"
 msgstr ""
 
-#: admin/partials/page-settings.php:207
+#: admin/partials/page-settings.php:208
 msgid "Woo Product Accordion"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:675 admin/partials/page-settings.php:189
+#: bosa-elementor-for-woocommerce.php:680 admin/partials/page-settings.php:190
 msgid "Woo Product Slider"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:682 admin/partials/page-settings.php:195
+#: bosa-elementor-for-woocommerce.php:687 admin/partials/page-settings.php:196
 msgid "Woo Product Tabs"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:696
+#: bosa-elementor-for-woocommerce.php:701
 msgid "Woo Products Accordion"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:611
+#: bosa-elementor-for-woocommerce.php:616
 #: widgets/bew-elements-products-list.php:16
-#: admin/partials/page-settings.php:134
+#: admin/partials/page-settings.php:135
 msgid "Woo Products List"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:632 widgets/bew-elements-search.php:16
-#: admin/partials/page-settings.php:152
+#: bosa-elementor-for-woocommerce.php:637 widgets/bew-elements-search.php:16
+#: admin/partials/page-settings.php:153
 msgid "Woo Search"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:660
+#: bosa-elementor-for-woocommerce.php:665
 #: widgets/bew-elements-yith-compare.php:16
-#: admin/partials/page-settings.php:176
+#: admin/partials/page-settings.php:177
 msgid "Woo YITH Compare"
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:653
+#: bosa-elementor-for-woocommerce.php:658
 #: widgets/bew-elements-yith-wishlist.php:16
-#: admin/partials/page-settings.php:170
+#: admin/partials/page-settings.php:171
 msgid "Woo YITH Wishlist"
 msgstr ""
 
-#: admin/partials/page-settings.php:216
+#: admin/partials/page-settings.php:217
 msgid "WooCommerce"
 msgstr ""
 
@@ -3606,12 +3623,12 @@ msgstr ""
 msgid "WooCommerce plugin not installed. Please verify plugins are active."
 msgstr ""
 
-#: bosa-elementor-for-woocommerce.php:267
+#: bosa-elementor-for-woocommerce.php:272
 msgid "WooCommerce Required"
 msgstr ""
 
 #. 1: templates endpoint URL, 2: error detail
-#: inc/template-library/inc/class-remote-client.php:160
+#: inc/template-library/inc/class-remote-client.php:232
 #, php-format
 msgid ""
 "WordPress REST is reachable, but the template list could not be read from "
@@ -3626,26 +3643,9 @@ msgstr ""
 msgid "Write an instruction first."
 msgstr ""
 
-#: admin/ai-provider-types.php:80
-msgid "xAI (Grok)"
-msgstr ""
-
-#. %s: link to the xAI console
-#: admin/ai-provider-types.php:83
-#, php-format
-msgid ""
-"xAI (Grok) requires a paid account, but you will use the same balance you "
-"already pay for -- BEW AI never adds an extra charge on top. You can get "
-"your API Keys in your %s."
-msgstr ""
-
-#: admin/ai-provider-types.php:84
-msgid "xAI Console ↗"
-msgstr ""
-
 #: inc/bew-common.php:854 inc/bew-common.php:883 inc/bew-common.php:913
-#: inc/bew-common.php:945 widgets/bew-elements-blog.php:104
-#: widgets/bew-elements-blog.php:130 widgets/bew-elements-blog.php:364
+#: inc/bew-common.php:945 widgets/bew-elements-blog.php:100
+#: widgets/bew-elements-blog.php:126 widgets/bew-elements-blog.php:360
 #: widgets/bew-elements-carousel-products.php:65
 #: widgets/bew-elements-carousel-products.php:67
 #: widgets/bew-elements-carousel-products.php:71
@@ -3693,12 +3693,21 @@ msgstr ""
 msgid "YITH Wishlist plugin not installed. Please verify plugin is active."
 msgstr ""
 
-#: admin/class-bew-admin.php:229 admin/class-bew-admin.php:236
-#: admin/class-bew-admin.php:243
+#. %s: installed BEW Pro version number.
+#: admin/partials/page-pro-info.php:73
+#, php-format
+msgid ""
+"You are using BEW Pro %s. Updates arrive through your license on the Plugins "
+"page."
+msgstr ""
+
+#: admin/class-bew-admin.php:240 admin/class-bew-admin.php:247
+#: admin/class-bew-admin.php:254 admin/class-bew-admin.php:261
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: inc/template-library/api/class-api.php:164
+#: inc/template-library/api/class-api.php:163
+#: inc/template-library/api/class-api.php:181
 msgid "You do not have permission to access this resource."
 msgstr ""
 
@@ -3707,14 +3716,14 @@ msgstr ""
 msgid "You do not have permission to install plugins."
 msgstr ""
 
-#: admin/partials/page-info.php:52
+#: admin/partials/page-pro-info.php:41
 msgid ""
 "Your BEW Pro license has expired. Pages you already built keep working; "
 "renew to add Pro widgets, templates and AI content again and to keep getting "
 "updates."
 msgstr ""
 
-#: admin/partials/page-settings.php:588
+#: admin/partials/page-settings.php:606
 msgid ""
 "Your BEW Pro license has expired. Renew it to turn Pro widgets, modules, and "
 "AI features on again."

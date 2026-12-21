@@ -773,30 +773,38 @@ var BEWLibraryLayout = elementorModules.common.views.modal.Layout.extend({
 			this.collection.resetRefreshCaches();
 		}
 
+		function reloadLibrary() {
+			var refreshCatalog = self.collection.refreshCatalog
+				? self.collection.refreshCatalog.bind( self.collection )
+				: self.collection.prefetchPageSections.bind( self.collection );
+
+			refreshCatalog( function () {
+				if ( bodyView && bodyView.reindexCatalogLookup ) {
+					bodyView.reindexCatalogLookup();
+				}
+
+				self._loadTemplates( function () {
+					self._refreshKitUiAfterSync();
+
+					if ( btn ) {
+						btn.prop( 'disabled', false ).removeClass( 'bosa-tk-refresh--spinning' );
+					}
+				} );
+			} );
+		}
+
+		// Only administrators may flush the server cache (403 for other
+		// roles); everyone else still gets the library reloaded.
 		Backbone.ajax( {
 			url:     BEWTemplateLibraryModal.restUrl + 'clear-cache',
 			type:    'POST',
 			headers: { 'X-WP-Nonce': BEWTemplateLibraryModal.nonce },
-			success: function () {
-				var refreshCatalog = self.collection.refreshCatalog
-					? self.collection.refreshCatalog.bind( self.collection )
-					: self.collection.prefetchPageSections.bind( self.collection );
-
-				refreshCatalog( function () {
-					if ( bodyView && bodyView.reindexCatalogLookup ) {
-						bodyView.reindexCatalogLookup();
-					}
-
-					self._loadTemplates( function () {
-						self._refreshKitUiAfterSync();
-
-						if ( btn ) {
-							btn.prop( 'disabled', false ).removeClass( 'bosa-tk-refresh--spinning' );
-						}
-					} );
-				} );
-			},
-			error: function () {
+			success: reloadLibrary,
+			error: function ( xhr ) {
+				if ( xhr && 403 === xhr.status ) {
+					reloadLibrary();
+					return;
+				}
 				if ( btn ) { btn.prop( 'disabled', false ).removeClass( 'bosa-tk-refresh--spinning' ); }
 			},
 		} );

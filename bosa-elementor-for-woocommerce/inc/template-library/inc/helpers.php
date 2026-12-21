@@ -209,7 +209,83 @@ function bosa_ewc_has_pro_plugin() {
 }
 
 /**
+ * Ordered list of template sources the Template Library reads from.
+ *
+ * The hub (BEW_TL_REMOTE_URL) is always included as the last fallback. A
+ * static JSON copy (Cloudflare Pages by default, see BEW_TL_STATIC_URL) is
+ * tried first. Filterable with `bosa_ewc_template_sources`.
+ *
+ * @return array[] Each [ 'type' => 'static'|'hub', 'url' => string ].
+ */
+function bosa_ewc_get_template_sources() {
+	$sources = [];
+	$static  = defined( 'BEW_TL_STATIC_URL' ) ? trim( (string) BEW_TL_STATIC_URL ) : '';
+
+	if ( '' !== $static ) {
+		$sources[] = [ 'type' => 'static', 'url' => $static ];
+	}
+
+	$sources[] = [ 'type' => 'hub', 'url' => BEW_TL_REMOTE_URL ];
+
+	$sources = apply_filters( 'bosa_ewc_template_sources', $sources );
+
+	return is_array( $sources ) ? array_values( $sources ) : [ [ 'type' => 'hub', 'url' => BEW_TL_REMOTE_URL ] ];
+}
+
+/**
+ * Record the outcome of the latest template-source request.
+ *
+ * Writes only on failure or when recovering from one, so a healthy site
+ * does not write an option on every request.
+ *
+ * @param bool          $ok     Whether a source answered.
+ * @param string        $source Source URL.
+ * @param WP_Error|null $error  Last error when $ok is false.
+ * @return void
+ */
+function bosa_ewc_tl_set_fetch_status( $ok, $source, $error = null ) {
+	$previous = bosa_ewc_tl_get_fetch_status();
+
+	if ( $ok && ! empty( $previous['ok'] ) ) {
+		return;
+	}
+
+	$status = [
+		'ok'      => (bool) $ok,
+		'time'    => time(),
+		'source'  => esc_url_raw( (string) $source ),
+		'code'    => '',
+		'message' => '',
+		'http'    => 0,
+	];
+
+	if ( ! $ok && is_wp_error( $error ) ) {
+		$data              = $error->get_error_data();
+		$status['code']    = sanitize_key( $error->get_error_code() );
+		$status['message'] = sanitize_text_field( $error->get_error_message() );
+		$status['http']    = is_array( $data ) && isset( $data['status_code'] ) ? absint( $data['status_code'] ) : 0;
+	}
+
+	update_option( 'bosa_ewc_tl_fetch_status', $status, false );
+}
+
+/**
+ * Outcome of the latest template-source request.
+ *
+ * @return array{ok:bool,time:int,source:string,code:string,message:string,http:int}|array Empty when never recorded.
+ */
+function bosa_ewc_tl_get_fetch_status() {
+	$status = get_option( 'bosa_ewc_tl_fetch_status', [] );
+	return is_array( $status ) ? $status : [];
+}
+
+/**
  * Whether a remote catalog template is marked free.
+ *
+ * Fails closed: a template is free only when the catalog lists it with
+ * is_free true. A missing flag, or an ID the catalog doesn't list, counts as
+ * paid. Every type (page, section, kit, header, footer) is read, and the
+ * whole catalog is walked (the hub returns up to 100 of each type per page).
  *
  * @param int $template_id Remote template ID.
  * @return bool
@@ -217,40 +293,41 @@ function bosa_ewc_has_pro_plugin() {
 function bosa_ewc_remote_template_is_free( $template_id ) {
 	$template_id = absint( $template_id );
 	if ( ! $template_id ) {
-		return true;
+		return false;
 	}
 
 	static $free_map = null;
 
 	if ( null === $free_map ) {
 		$free_map = [];
-		$client   = new Bosa_Ewc_Remote_Client( BEW_TL_REMOTE_URL, BEW_TL_API_KEY );
+		$client   = Bosa_Ewc_Remote_Client::for_library();
 
-		foreach ( [ 'page', 'section' ] as $type ) {
-			$page = 1;
+		for ( $page = 1; $page <= 50; $page++ ) {
+			$batch = $client->fetch_templates( [ 'per_page' => 100, 'page' => $page ] );
 
-			do {
-				$batch = $client->fetch_by_type( $type, [ 'per_page' => 100, 'page' => $page ] );
+			if ( is_wp_error( $batch ) || ! is_array( $batch ) || empty( $batch ) ) {
+				break;
+			}
 
-				if ( is_wp_error( $batch ) || ! is_array( $batch ) || empty( $batch ) ) {
-					break;
+			$per_type = [];
+			foreach ( $batch as $item ) {
+				$id = absint( isset( $item['id'] ) ? $item['id'] : 0 );
+				if ( $id ) {
+					$free_map[ $id ] = isset( $item['is_free'] ) && rest_sanitize_boolean( $item['is_free'] );
 				}
+				$type              = isset( $item['type'] ) ? sanitize_key( $item['type'] ) : '';
+				$per_type[ $type ] = ( isset( $per_type[ $type ] ) ? $per_type[ $type ] : 0 ) + 1;
+			}
 
-				foreach ( $batch as $item ) {
-					$id = absint( isset( $item['id'] ) ? $item['id'] : 0 );
-					if ( $id ) {
-						$free_map[ $id ] = ! isset( $item['is_free'] ) || (bool) $item['is_free'];
-					}
-				}
-
-				$page++;
-			} while ( count( $batch ) >= 100 && $page <= 20 );
+			// The last page has fewer than 100 items of every type.
+			if ( max( $per_type ) < 100 ) {
+				break;
+			}
 		}
 	}
 
-	return isset( $free_map[ $template_id ] ) ? (bool) $free_map[ $template_id ] : true;
+	return ! empty( $free_map[ $template_id ] );
 }
-
 /**
  * Whether a template requires the Pro plugin before import.
  *

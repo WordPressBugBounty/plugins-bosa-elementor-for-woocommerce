@@ -59,8 +59,8 @@
 	font-weight: 600;
 }
 
-/* Icon + text + beta tag inside this tab button -- tight, even 2px gaps
-   instead of the icon/tag's own (larger) shared margins used elsewhere. */
+/* Icon + text inside this tab button -- a tight, even gap instead of the
+   icon's own (larger) shared margin used elsewhere. */
 .bew-tab-button[data-tab="ai-integration"] {
 	display: inline-flex;
 	align-items: center;
@@ -69,10 +69,6 @@
 
 .bew-tab-button[data-tab="ai-integration"] .bew-ai-icon {
 	margin-right: 0;
-}
-
-.bew-tab-button[data-tab="ai-integration"] .bew-beta-tag {
-	margin-left: 5px;
 }
 
 /* Tab Content Panels */
@@ -364,8 +360,7 @@
 	line-height: 1.5;
 }
 
-/* AI Integration: beta / default tags */
-.bew-beta-tag,
+/* AI Integration: default tag */
 .bew-default-tag {
 	display: inline-block;
 	font-size: 10px;
@@ -376,11 +371,6 @@
 	border-radius: 3px;
 	margin-left: 4px;
 	vertical-align: middle;
-}
-
-.bew-beta-tag {
-	background: #fef3c7;
-	color: #92400e;
 }
 
 .bew-default-tag {
@@ -396,4 +386,24 @@
 	margin-right: 0;
 	position: relative;
 	top: -1px;
+}
+
+/* BEW Pro Info page: BEW Pro's own version control (support note and changelog). */
+.bew-pro-version-control {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	padding: 24px;
+	margin: 24px 0 20px;
+}
+
+.bew-pro-version-control > h3 {
+	margin-top: 0;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.bew-pro-version-control-note,
+.bew-version-control-note {
+	color: #646970;
+	font-style: italic;
 }

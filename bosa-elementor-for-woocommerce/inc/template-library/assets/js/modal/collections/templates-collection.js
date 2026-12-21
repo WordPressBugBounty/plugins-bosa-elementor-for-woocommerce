@@ -227,6 +227,12 @@ var BosaTemplatesCollection = Backbone.Collection.extend({
 				return;
 			}
 
+			if ( ! append ) {
+				// Set when the template server could not be reached, so the
+				// empty state can say so instead of "No templates found".
+				self.sourceError = ( response && response.source_error ) ? response.source_error : null;
+			}
+
 			if ( response && response.success && Array.isArray( response.data ) ) {
 				self._sourceData = append ? self._sourceData.concat( response.data ) : response.data;
 				self._mergeCatalog( response.data );

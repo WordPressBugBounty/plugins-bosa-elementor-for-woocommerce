@@ -13,9 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class BEW_Admin {
 
-	const MENU_SLUG   = 'bew-dashboard';
-	const CAPABILITY  = 'manage_options';
-	const PRICING_URL = 'https://bew.bosathemes.com/pricing';
+	const MENU_SLUG     = 'bew-dashboard';
+	const PRO_INFO_SLUG = 'bew-pro-info';
+	const CAPABILITY    = 'manage_options';
+	const PRICING_URL   = 'https://bew.bosathemes.com/pricing';
 
 	public function __construct() {
 		add_action( 'admin_menu', [ $this, 'register_menu' ], 15 );
@@ -54,19 +55,29 @@ class BEW_Admin {
 			59
 		);
 
-		// Submenu 1: BEW Info (mirrors top-level for consistency); "BEW Pro Info"
-		// whenever BEW Pro is active, whatever its license state.
-		$info_title = BEW::is_pro_installed()
-			? __( 'BEW Pro Info', 'bosa-elementor-for-woocommerce' )
-			: __( 'BEW Info', 'bosa-elementor-for-woocommerce' );
+		// Submenu 1: BEW Info (mirrors top-level for consistency). Always the free
+		// plugin's page, also with BEW Pro active.
 		add_submenu_page(
 			self::MENU_SLUG,
-			$info_title,
-			$info_title,
+			__( 'BEW Info', 'bosa-elementor-for-woocommerce' ),
+			__( 'BEW Info', 'bosa-elementor-for-woocommerce' ),
 			self::CAPABILITY,
 			self::MENU_SLUG,
 			[ $this, 'render_info_page' ]
 		);
+
+		// Submenu 1b: BEW Pro Info -- BEW Pro's own page (license, version,
+		// changelog), whenever BEW Pro is active, whatever its license state.
+		if ( BEW::is_pro_installed() ) {
+			add_submenu_page(
+				self::MENU_SLUG,
+				__( 'BEW Pro Info', 'bosa-elementor-for-woocommerce' ),
+				__( 'BEW Pro Info', 'bosa-elementor-for-woocommerce' ),
+				self::CAPABILITY,
+				self::PRO_INFO_SLUG,
+				[ $this, 'render_pro_info_page' ]
+			);
+		}
 
 		// Submenu 2: Settings (Templates tab has the Elementor modal toggle)
 		add_submenu_page(
@@ -229,6 +240,13 @@ class BEW_Admin {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'bosa-elementor-for-woocommerce' ) );
 		}
 		include BEW_PATH . 'admin/partials/page-info.php';
+	}
+
+	public function render_pro_info_page() {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'bosa-elementor-for-woocommerce' ) );
+		}
+		include BEW_PATH . 'admin/partials/page-pro-info.php';
 	}
 
 	public function render_settings_page() {

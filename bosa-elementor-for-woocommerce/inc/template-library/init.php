@@ -15,6 +15,16 @@ define( 'BEW_TL_REMOTE_URL', 'https://demo.bosathemes.com/bosa' );
 define( 'BEW_TL_REMOTE_TTL', DAY_IN_SECONDS );
 
 /**
+ * Static template source (Cloudflare Pages, repo btdevs/bew-templates), tried
+ * before the hub; the hub stays the fallback. A *.pages.dev address is outside
+ * the bosathemes.com firewall that blocks some shared hosts.
+ * Empty = hub only. A site can override it in wp-config.php.
+ */
+if ( ! defined( 'BEW_TL_STATIC_URL' ) ) {
+	define( 'BEW_TL_STATIC_URL', 'https://bew-templates.pages.dev' );
+}
+
+/**
  * Shared key identifying requests as coming from a genuine BEW install, sent
  * as the X-Bosa-TK-Key header on every remote-client request. Must match
  * BOSA_TEMPLATE_KITS_DEMO_MANAGER_CLIENT_KEY on the hub.

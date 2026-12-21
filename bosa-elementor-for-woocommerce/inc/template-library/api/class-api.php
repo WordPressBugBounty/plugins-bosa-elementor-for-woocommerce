@@ -51,8 +51,11 @@ class Bosa_Ewc_API {
 	 * @return void
 	 */
 	public function register_routes() {
-		$auth       = [ $this, 'check_permission' ];
-		$public     = '__return_true';
+		$auth  = [ $this, 'check_permission' ];
+		// Catalog reads are for the editor only (the modal sends a wp_rest
+		// nonce): anonymous requests must not trigger remote fetches.
+		$read  = [ $this, 'check_permission' ];
+		$admin = [ $this, 'check_admin_permission' ];
 		$collection = $this->get_collection_args();
 		$type_map   = bosa_ewc_get_type_map();
 
@@ -76,7 +79,7 @@ class Bosa_Ewc_API {
 					}
 					return $this->get_by_type( $post_types ?: array_keys( $type_map ), $request );
 				},
-				'permission_callback' => $public,
+				'permission_callback' => $read,
 				'args'                => $collection,
 			] );
 		}
@@ -84,7 +87,7 @@ class Bosa_Ewc_API {
 		register_rest_route( self::NAMESPACE, '/kits/(?P<id>\d+)/items', [
 			'methods'             => WP_REST_Server::READABLE,
 			'callback'            => [ $this, 'get_kit_items' ],
-			'permission_callback' => $public,
+			'permission_callback' => $read,
 			'args'                => [
 				'id' => [
 					'type'              => 'integer',
@@ -97,7 +100,7 @@ class Bosa_Ewc_API {
 		register_rest_route( self::NAMESPACE, '/categories', [
 			'methods'             => WP_REST_Server::READABLE,
 			'callback'            => [ $this, 'get_categories' ],
-			'permission_callback' => $public,
+			'permission_callback' => $read,
 			'args'                => [
 				'type' => [
 					'type'              => 'string',
@@ -110,7 +113,7 @@ class Bosa_Ewc_API {
 		register_rest_route( self::NAMESPACE, '/clear-cache', [
 			'methods'             => WP_REST_Server::CREATABLE,
 			'callback'            => [ $this, 'clear_cache' ],
-			'permission_callback' => $auth,
+			'permission_callback' => $admin,
 		] );
 
 		register_rest_route( self::NAMESPACE, '/install-plugin', [
@@ -154,11 +157,25 @@ class Bosa_Ewc_API {
 	 * @return bool|WP_Error
 	 */
 	public function check_permission( ?WP_REST_Request $request = null ) {
-		if ( $request && WP_REST_Server::READABLE === $request->get_method() ) {
-			return true;
-		}
-
 		if ( ! current_user_can( 'edit_posts' ) ) {
+			return new WP_Error(
+				'bew_tl_forbidden',
+				__( 'You do not have permission to access this resource.', 'bosa-elementor-for-woocommerce' ),
+				[ 'status' => 403 ]
+			);
+		}
+		return true;
+	}
+
+	/**
+	 * Flushing the shared template cache and re-syncing is a site-wide
+	 * action, so it is limited to administrators. Editors' refresh button
+	 * still reloads the library from the existing cache.
+	 *
+	 * @return bool|WP_Error
+	 */
+	public function check_admin_permission() {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			return new WP_Error(
 				'bew_tl_forbidden',
 				__( 'You do not have permission to access this resource.', 'bosa-elementor-for-woocommerce' ),
@@ -354,7 +371,7 @@ class Bosa_Ewc_API {
 		// requests below just fine. Bosa_Ewc_Remote_Client sends the same
 		// identifying user-agent and X-Bosa-TK-Key header that path already
 		// relies on, so this fallback is authenticated exactly the same way.
-		$client = new Bosa_Ewc_Remote_Client( BEW_TL_REMOTE_URL, BEW_TL_API_KEY );
+		$client = Bosa_Ewc_Remote_Client::for_library();
 		$items  = $client->fetch_kit_items( $kit_id );
 
 		if ( is_wp_error( $items ) || empty( $items ) ) {
@@ -522,11 +539,20 @@ class Bosa_Ewc_API {
 		$result   = $importer->import( $template_id, $use_placeholders );
 
 		if ( is_wp_error( $result ) ) {
-			$client   = new Bosa_Ewc_Remote_Client( BEW_TL_REMOTE_URL, BEW_TL_API_KEY );
+			$client   = Bosa_Ewc_Remote_Client::for_library();
 			$response = $client->import_template( $template_id );
 
 			if ( is_wp_error( $response ) ) {
 				return $response;
+			}
+
+			// The payload itself may say the template is paid.
+			if ( isset( $response['is_free'] ) && ! rest_sanitize_boolean( $response['is_free'] ) && ! bosa_ewc_has_pro_plugin() ) {
+				return new WP_Error(
+					'bew_tl_pro_required',
+					__( 'This template requires BEW Pro.', 'bosa-elementor-for-woocommerce' ),
+					[ 'status' => 403 ]
+				);
 			}
 
 			$content = isset( $response['content'] ) && is_array( $response['content'] ) ? $response['content'] : null;
@@ -637,7 +663,8 @@ class Bosa_Ewc_API {
 		$page     = absint( $request->get_param( 'page' ) );
 
 		$per_page = ( $per_page > 0 && $per_page <= 100 ) ? $per_page : 60;
-		$page     = $page > 0 ? $page : 1;
+		// 200 pages of up to 100 is far beyond the catalog; caps the remote walk.
+		$page     = $page > 0 ? min( $page, 200 ) : 1;
 
 		$query_args = [
 			'post_type'            => $post_types,
@@ -767,15 +794,32 @@ class Bosa_Ewc_API {
 		// A full page back means there's likely more; the client requests until it gets a short page.
 		$has_more = count( $data ) >= $per_page;
 
+		$payload = [
+			'success'          => true,
+			'data'             => $data,
+			'total'            => $total,
+			'total_pages'      => $total_pages,
+			'has_more'         => $has_more,
+			'category_options' => array_values( $category_options ),
+		];
+
+		// Empty results are never cached, so an empty $remote_data always
+		// comes from a request made just now, and the recorded status
+		// belongs to it. Lets the editor say "server unreachable" instead
+		// of "No templates found".
+		if ( empty( $remote_data ) ) {
+			$status = bosa_ewc_tl_get_fetch_status();
+			if ( isset( $status['ok'] ) && ! $status['ok'] ) {
+				$payload['source_error'] = [
+					'code'    => isset( $status['code'] ) ? (string) $status['code'] : '',
+					'message' => isset( $status['message'] ) ? (string) $status['message'] : '',
+					'http'    => isset( $status['http'] ) ? (int) $status['http'] : 0,
+				];
+			}
+		}
+
 		return new WP_REST_Response(
-			[
-				'success'          => true,
-				'data'             => $data,
-				'total'            => $total,
-				'total_pages'      => $total_pages,
-				'has_more'         => $has_more,
-				'category_options' => array_values( $category_options ),
-			],
+			$payload,
 			200
 		);
 	}
@@ -828,11 +872,13 @@ class Bosa_Ewc_API {
 		$category   = isset( $params['category'] ) ? sanitize_text_field( $params['category'] ) : '';
 		$search     = isset( $params['search'] ) ? sanitize_text_field( $params['search'] ) : '';
 		$cache      = new Bosa_Ewc_Cache();
-		$client     = new Bosa_Ewc_Remote_Client( BEW_TL_REMOTE_URL, BEW_TL_API_KEY );
+		$client     = Bosa_Ewc_Remote_Client::for_library();
 		$filter_key = md5( wp_json_encode( [ 'type' => $type, 'category' => $category, 'search' => $search, 'enrich' => $enrich ] ) );
 
 		$remote_per_page = 100;
-		$pages_needed     = max( 1, (int) ceil( absint( $needed_total ) / $remote_per_page ) );
+		// At most 50 remote pages (5,000 items of one type) per request, even for
+		// the uncapped category scan; the loop also stops on a short page.
+		$pages_needed     = min( 50, max( 1, (int) ceil( min( absint( $needed_total ), 5000 ) / $remote_per_page ) ) );
 		$formatted        = [];
 
 		for ( $remote_page = 1; $remote_page <= $pages_needed; $remote_page++ ) {
@@ -847,9 +893,10 @@ class Bosa_Ewc_API {
 					'search'   => $search,
 				] );
 
-				$response = $client->fetch_by_type( $type, $query );
+				$response   = $client->fetch_by_type( $type, $query );
+				$fetch_fail = is_wp_error( $response );
 
-				if ( is_wp_error( $response ) ) {
+				if ( $fetch_fail ) {
 					$this->log_remote_fetch_error( $type, $query, $response );
 				}
 
@@ -859,7 +906,9 @@ class Bosa_Ewc_API {
 
 				// Same fallback as before: if the typed endpoint returns nothing
 				// on the first page, try the combined /templates endpoint.
-				if ( empty( $response ) && $type && 1 === $remote_page ) {
+				// Skipped when every source just failed: it is the same
+				// endpoint, so retrying only doubles the wait on a blocked site.
+				if ( ! $fetch_fail && empty( $response ) && $type && 1 === $remote_page ) {
 					$combined = $client->fetch_templates( $query );
 					if ( is_wp_error( $combined ) ) {
 						$this->log_remote_fetch_error( $type, $query, $combined );

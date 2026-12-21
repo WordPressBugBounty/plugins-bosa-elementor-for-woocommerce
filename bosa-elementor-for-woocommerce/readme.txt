@@ -2,8 +2,8 @@
 Contributors: bosathemes
 Tags: elementor addons, woocommerce widgets, template library, ai builder, elementor widgets
 Requires at least: 6.9
-Tested up to: 7.1
-Stable tag: 2.1.3
+Tested up to: 7.2
+Stable tag: 2.1.5
 Requires PHP: 7.4
 Requires Plugins: elementor
 License: GNU General Public License v2 or later
@@ -109,7 +109,7 @@ Shop-first Elementor addon with WooCommerce widgets, 3,000+ templates, site modu
 
 <p><strong> Saved Presets:</strong> Save your go-to instructions as a named preset and reuse them across fields and projects, so you get consistent tone and style without retyping the same prompt every time.</p>
 
-<p><strong> AI Provider Integration:</strong> Connect AI providers using your own API keys. Bring the account you already use with your AI provider — no separate subscription, no markup. Pay the provider directly and choose the model that best fits your needs and budget. Supported Providers: Google, OpenAI, Anthropic (Claude), Replicate, OpenRouter, Mistral, xAI (Grok), Perplexity, Groq</p>
+<p><strong> AI Provider Integration:</strong> Connect AI providers using your own API keys. Bring the account you already use with your AI provider — no separate subscription, no markup. Pay the provider directly and choose the model that best fits your needs and budget. Supported Providers: Google, OpenAI, Anthropic (Claude)</p>
 
 <p>Learn more about the BEW AI Builder workflow in the <a href="https://bew.bosathemes.com/docs-category/how-to-use-bew-ai-builder/">documentation</a>.</p>
 
@@ -180,12 +180,6 @@ This plugin's AI Content Generator feature is entirely optional and only activat
 * Google (Gemini) -- https://ai.google.dev/gemini-api/terms -- Privacy: https://policies.google.com/privacy
 * OpenAI -- https://openai.com/policies/row-terms-of-use/ -- Privacy: https://openai.com/policies/row-privacy-policy/
 * Anthropic (Claude) -- https://www.anthropic.com/legal/consumer-terms -- Privacy: https://www.anthropic.com/legal/privacy
-* Replicate -- https://replicate.com/terms -- Privacy: https://replicate.com/privacy
-* OpenRouter -- https://openrouter.ai/terms -- Privacy: https://openrouter.ai/privacy
-* Mistral -- https://mistral.ai/terms/ -- Privacy: https://mistral.ai/terms/#privacy-policy
-* xAI (Grok) -- https://x.ai/legal/terms-of-service -- Privacy: https://x.ai/legal/privacy-policy
-* Perplexity -- https://www.perplexity.ai/hub/legal/terms-of-service -- Privacy: https://www.perplexity.ai/hub/legal/privacy-policy
-* Groq -- https://groq.com/terms-of-use/ -- Privacy: https://groq.com/privacy-policy/
 
 == Frequently Asked Questions ==
 
@@ -207,6 +201,35 @@ No. Elementor Pro is not required.
 3. AI-powered Content Generator
 
 == Changelog ==
+
+= 2.1.5 =
+= Updated =
+* AI Builder is no longer in beta: the Beta tag is removed from BEW Settings and the editor AI cards.
+* BEW Pro image generation uses only the providers BEW offers (Google, OpenAI, Anthropic); the Pollinations.ai test option is no longer offered.
+= Fixed =
+* Security: Search widget no longer lets a visitor's search term run shortcodes.
+* Security: Template Library list routes now require a logged-in user who can edit content; anonymous requests no longer trigger remote fetches. Page counts are capped.
+* Security: Template Library recognises Pro templates from the full catalog, and a template the catalog does not mark as free is treated as Pro. The Elementor library source applies the same Pro rule as the BEW import.
+* Security: only administrators can flush the template cache; other editors' Refresh still reloads the library.
+* Security: AI provider keys are now stored with an integrity check (encrypt-then-MAC). Existing keys keep working and switch to the new format when saved again.
+* Security: Contact Form 7 widget puts only a real Contact Form 7 form ID in the shortcode.
+* Security: Blog widget checks that the saved post type, order and order-by are among the widget's options.
+
+= 2.1.4 =
+= Added =
+* Template Library: when the template server can't be reached, the editor now explains it instead of showing "No templates found".
+* System Status: new "Template Library connection" row with the last connection result.
+
+= Updated =
+* WordPress 7.2 compatibility.
+* Template Library: templates now load from a static copy on Cloudflare Pages, with the template server as backup. This fixes "No templates found" on hosts whose IP the template server blocks.
+* BEW Info is always the free plugin page again. With BEW Pro active, a separate BEW Pro Info page shows the Pro license, Pro version and Pro changelog.
+* Settings > Version Control now says its rollback and changelog are for the free plugin when BEW Pro is active.
+* BEW AI: supported providers are now Google, OpenAI and Anthropic, matching WordPress core. Replicate, OpenRouter, Mistral, xAI (Grok), Perplexity and Groq are removed. Existing connections for them are listed in Settings > AI Integration so you can delete them; they are no longer used.
+
+= Fixed =
+* With BEW Pro active, the version shown on the free pages is now labelled "BEW Version", so it is not mistaken for the BEW Pro version. BEW Info shows a banner without an upgrade link, and Visit Support Center opens the WordPress.org support forum.
+* Template Library: a firewall-blocked or invalid server response is now reported as an error and is never treated as an empty template list.
 
 = 2.1.3 =
 = Added =
@@ -394,6 +417,9 @@ No. Elementor Pro is not required.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.1.5 =
+Security fixes for the Search widget, the Template Library, stored AI keys and two more widgets. Recommended for all users.
 
 = 2.1.2 =
 BEW v2: new widgets, modules, AI content generation, and a 3,000+ template library (full access with Pro). Update to get the latest features.

@@ -387,6 +387,16 @@
 	grid-column: 1 / -1;
 }
 
+#bosa-library-modal .bosa-tk-source-error p {
+	margin: 0 auto 8px;
+	max-width: 560px;
+}
+
+#bosa-library-modal .bosa-tk-source-error code {
+	word-break: break-word;
+	font-size: 12px;
+}
+
 /* ── Card (Elementor template-library grid) ── */
 #bosa-library-modal .bosa-tk-card {
 	display: flex;

@@ -114,30 +114,8 @@
 	background-color: light-dark( #8382f3, #ffffff );
 }
 
-/* Beta tag -- same pill style as the Settings page tab (admin-settings.css
-   isn't loaded in the Elementor editor context, so it's repeated here). Text
-   is temporary; drop this whole rule (and its markup) once BEW AI graduates
-   out of beta. Only shown inside the card now, not on the trigger button.
-   Neutral chip styling (Elementor's own "chip" token, the same shape used
-   for badges/tags in its own UI) rather than a warning color -- being in
-   beta isn't a warning. */
-.bew-beta-tag {
-	display: inline-block;
-	font-size: 10px;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.4px;
-	padding: 2px 6px;
-	border-radius: var(--e-a-border-radius, 3px);
-	margin-left: 6px;
-	vertical-align: middle;
-	background: var(--e-a-bg-chip, #f1f2f3);
-	color: var(--e-a-color-txt, #1d2327);
-}
-
 /* Pro tag -- marks a card as belonging to a Pro-only generator (never shown
-   on the free Text Generator). Same pill shape as the Beta tag, BEW's own
-   accent instead of warning so the two read as different kinds of label. */
+   on the free Text Generator). Small uppercase pill in BEW's own accent. */
 .bew-ai-pro-tag {
 	display: inline-block;
 	font-size: 10px;
@@ -184,7 +162,7 @@
 
 /* One line identifying which generator this card belongs to (Text/Bulk
    Text & Image/Image Generator) -- every AI feature's card uses the same
-   "[icon] BEW AI [Beta]" title, so this is the only thing telling them
+   "[icon] BEW AI" title, so this is the only thing telling them
    apart. Shared across the free plugin and both Pro AI features. */
 .bew-ai-editor-card-subtitle {
 	margin: 0 0 14px;

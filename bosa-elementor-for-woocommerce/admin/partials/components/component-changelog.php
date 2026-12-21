@@ -16,22 +16,37 @@ require_once BEW_PATH . 'admin/class-bew-changelog.php';
 
 /**
  * Prints the changelog. Prints nothing when the readme has no changelog.
+ *
+ * @param array $args {
+ *     @type string $readme  readme.txt to read. Default: BEW's own.
+ *     @type string $current Version tagged "Current". Default: BEW_VERSION.
+ *     @type string $title   Heading. Default: "Changelog".
+ * }
  */
-function bew_render_changelog() {
-	$releases = BEW_Changelog::get_releases();
+function bew_render_changelog( $args = array() ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'readme'  => '',
+			'current' => BEW_VERSION,
+			'title'   => __( 'Changelog', 'bosa-elementor-for-woocommerce' ),
+		)
+	);
+
+	$releases = BEW_Changelog::get_releases( $args['readme'] );
 
 	if ( ! $releases ) {
 		return;
 	}
 	?>
 	<div class="bew-changelog">
-		<h3><?php esc_html_e( 'Changelog', 'bosa-elementor-for-woocommerce' ); ?></h3>
+		<h3><?php echo esc_html( $args['title'] ); ?></h3>
 
 		<?php foreach ( $releases as $index => $release ) : ?>
 			<details class="bew-changelog-release"<?php echo 0 === $index ? ' open' : ''; ?>>
 				<summary>
 					<span class="bew-changelog-version">v<?php echo esc_html( $release['version'] ); ?></span>
-					<?php if ( version_compare( $release['version'], BEW_VERSION, '==' ) ) : ?>
+					<?php if ( version_compare( $release['version'], $args['current'], '==' ) ) : ?>
 						<span class="bew-changelog-current"><?php esc_html_e( 'Current', 'bosa-elementor-for-woocommerce' ); ?></span>
 					<?php endif; ?>
 				</summary>

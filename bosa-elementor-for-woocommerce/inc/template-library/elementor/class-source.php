@@ -97,6 +97,11 @@ class Bosa_Ewc_Source extends \Elementor\TemplateLibrary\Source_Base {
 			return new WP_Error( 'bew_tl_invalid_id', __( 'Invalid template ID.', 'bosa-elementor-for-woocommerce' ), [ 'status' => 400 ] );
 		}
 
+		// Same Pro rule as the BEW import route.
+		if ( ! bosa_ewc_can_import_template( $template_id ) ) {
+			return new WP_Error( 'bew_tl_pro_required', __( 'This template requires BEW Pro.', 'bosa-elementor-for-woocommerce' ), [ 'status' => 403 ] );
+		}
+
 		$post = get_post( $template_id );
 
 		if (
@@ -185,7 +190,7 @@ class Bosa_Ewc_Source extends \Elementor\TemplateLibrary\Source_Base {
 	 * @return array|WP_Error
 	 */
 	private function get_remote_data( $template_id ) {
-		$client   = new Bosa_Ewc_Remote_Client( BEW_TL_REMOTE_URL, BEW_TL_API_KEY );
+		$client   = Bosa_Ewc_Remote_Client::for_library();
 		$response = $client->import_template( $template_id );
 
 		if ( is_wp_error( $response ) ) {

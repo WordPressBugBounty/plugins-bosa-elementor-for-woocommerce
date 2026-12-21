@@ -35,10 +35,6 @@ class BEW_Blog extends BEW_Settings {
 			'show_in_nav_menus' => true,
 		];
 
-		if(! empty($args['post_type'])) {
-			$post_type_args['name'] = $args['post_type'];
-		}
-
 		$post_types = get_post_types($post_type_args , 'objects');
 
 		$result = array(__('-- Select --', 'bosa-elementor-for-woocommerce'));
@@ -945,9 +941,13 @@ class BEW_Blog extends BEW_Settings {
         $items_no           	= $settings['items_no'];
 		$post_type 				= $settings['post_type'];
 		$post_type 				= $post_type ? $post_type : 'post';
-		$posts_per_page 		= $settings['items_no'];
-		$order 					= $settings['order'];
-		$orderby  				= $settings['orderby'];
+		// Saved values must still be options of the controls.
+		if ( ! is_string( $post_type ) || ! array_key_exists( $post_type, $this->get_available_post_types() ) ) {
+			$post_type = 'post';
+		}
+		$posts_per_page 		= intval( $settings['items_no'] );
+		$order 					= in_array( $settings['order'], [ 'ASC', 'DESC' ], true ) ? $settings['order'] : '';
+		$orderby  				= in_array( $settings['orderby'], [ '', 'date', 'title', 'name', 'modified', 'author', 'rand', 'ID', 'comment_count', 'menu_order' ], true ) ? $settings['orderby'] : '';
 	    $include_categories 	= $settings['include_categories'];
 	    $exclude_categories		= $settings['exclude_categories'];
 		$pagination  			= $settings['pagination'];

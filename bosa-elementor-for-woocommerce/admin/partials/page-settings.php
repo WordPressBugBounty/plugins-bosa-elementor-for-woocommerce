@@ -7,7 +7,8 @@
  * The Templates tab controls only the Elementor editor Template Library modal.
  * The AI Integration tab manages user-supplied AI provider API keys.
  * The System Status tab is read-only (server/plugin checks and a support report).
- * The Version Control tab holds the rollback to the previous version and the changelog.
+ * The Version Control tab holds the free plugin's rollback to the previous version and
+ * its changelog; BEW Pro's own changelog is on the BEW Pro Info page.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -50,9 +51,6 @@ $bew_pro_cta       = BEW::pro_cta();
 		<button class="bew-tab-button" data-tab="ai-integration">
 			<img class="bew-ai-icon" src="<?php echo esc_url( BEW_URL . 'admin/assets/svg/bew-ai.svg' ); ?>" alt="" />
 			<?php esc_html_e( 'AI Builder', 'bosa-elementor-for-woocommerce' ); ?>
-			<?php if ( function_exists( 'bew_ai_is_beta' ) && bew_ai_is_beta() ) : ?>
-				<span class="bew-beta-tag"><?php esc_html_e( 'Beta', 'bosa-elementor-for-woocommerce' ); ?></span>
-			<?php endif; ?>
 		</button>
 		<button class="bew-tab-button" data-tab="system-status">
 			<?php esc_html_e( 'System Status', 'bosa-elementor-for-woocommerce' ); ?>
@@ -357,9 +355,6 @@ $bew_pro_cta       = BEW::pro_cta();
 		<h3>
 			<img class="bew-ai-icon" src="<?php echo esc_url( BEW_URL . 'admin/assets/svg/bew-ai.svg' ); ?>" alt="" />
 			<?php esc_html_e( 'AI Builder', 'bosa-elementor-for-woocommerce' ); ?>
-			<?php if ( function_exists( 'bew_ai_is_beta' ) && bew_ai_is_beta() ) : ?>
-				<span class="bew-beta-tag"><?php esc_html_e( 'Beta', 'bosa-elementor-for-woocommerce' ); ?></span>
-			<?php endif; ?>
 		</h3>
 
 		<h4 class="bew-subsection-title"><?php esc_html_e( 'AI Features', 'bosa-elementor-for-woocommerce' ); ?></h4>
@@ -499,10 +494,13 @@ $bew_pro_cta       = BEW::pro_cta();
 				<?php else : ?>
 					<?php foreach ( $ai_providers as $provider ) : ?>
 						<?php
+						// Removed providers (since 2.1.4): listed so they can be deleted,
+						// never offered as default and never used for generation.
 						$type_label = isset( $ai_provider_types[ $provider['type'] ]['label'] )
 							? $ai_provider_types[ $provider['type'] ]['label']
-							: $provider['type'];
-						$is_default = ! empty( $provider['is_default'] );
+							/* translators: %s: provider type slug, e.g. "groq" */
+							: sprintf( __( '%s (no longer supported, please delete)', 'bosa-elementor-for-woocommerce' ), ucfirst( (string) $provider['type'] ) );
+						$is_default = ! empty( $provider['is_default'] ) && isset( $ai_provider_types[ $provider['type'] ] );
 						?>
 						<tr data-provider-id="<?php echo esc_attr( $provider['id'] ); ?>" data-provider-type="<?php echo esc_attr( $provider['type'] ); ?>">
 							<td>
@@ -516,7 +514,7 @@ $bew_pro_cta       = BEW::pro_cta();
 							<td><?php echo esc_html( $provider['created_at'] ); ?></td>
 							<td>
 								<div class="bew-provider-actions">
-									<?php if ( ! $is_default ) : ?>
+									<?php if ( ! $is_default && isset( $ai_provider_types[ $provider['type'] ] ) ) : ?>
 										<button
 											type="button"
 											class="bew-box-button bew-button-secondary bew-ai-provider-set-default"
@@ -549,6 +547,20 @@ $bew_pro_cta       = BEW::pro_cta();
 	<!-- Tab: Version Control -->
 	<div class="bew-tab-content" id="bew-tab-version-control" style="display:none;">
 		<h3><?php esc_html_e( 'Version Control', 'bosa-elementor-for-woocommerce' ); ?></h3>
+
+		<?php if ( BEW::is_pro_installed() ) : ?>
+		<p class="bew-version-control-note">
+			<?php
+			printf(
+				/* translators: 1: free BEW version number, 2: opening link tag to the BEW Pro Info page, 3: closing link tag. */
+				esc_html__( 'This rollback and changelog are for the free BEW plugin (version %1$s). For BEW Pro, see %2$sBEW Pro Info%3$s.', 'bosa-elementor-for-woocommerce' ),
+				esc_html( BEW_VERSION ),
+				'<a href="' . esc_url( admin_url( 'admin.php?page=' . BEW_Admin::PRO_INFO_SLUG ) ) . '">',
+				'</a>'
+			);
+			?>
+		</p>
+		<?php endif; ?>
 
 		<?php $rollback_version = BEW_Plugin_Settings::get_rollback_version(); ?>
 		<?php if ( $rollback_version ) : ?>

@@ -380,7 +380,7 @@ class BEW_Search extends BEW_Settings {
 		<form class="d-flex align-items-center bew-product-search-form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<input type="hidden" name="post_type" value="product" />
 			<div class="bew-product-search-input">
-				<input name="s" type="search" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php echo esc_attr( $placeholder ); ?>" />
+				<input name="s" type="search" value="<?php echo esc_attr( str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), get_search_query() ) ); /* Brackets as entities: the term must never form a shortcode when Elementor content later runs through do_shortcode(). */ ?>" placeholder="<?php echo esc_attr( $placeholder ); ?>" />
 			</div>
 			<div class="bew-product-search-select">
 				<select name="product_cat">

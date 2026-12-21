@@ -1110,8 +1110,6 @@
 		return map;
 	}
 
-	// No beta tag here by design -- it's already shown once, inside the card
-	// that opens on click; repeating it on the trigger button itself is noise.
 	function makeButton() {
 		var btn = document.createElement( 'button' );
 		btn.type = 'button';
@@ -1347,7 +1345,6 @@
 		openCard( function ( card ) {
 			card.innerHTML =
 				'<h4>' + iconHtml() + escapeHtml( i18n.buttonLabel ) +
-				( bewAiEditor.isBeta ? ' <span class="bew-beta-tag">' + escapeHtml( i18n.betaTag ) + '</span>' : '' ) +
 				'</h4>' +
 				'<p class="bew-ai-editor-card-subtitle">' + escapeHtml( i18n.generatorSubtitle ) + '</p>' +
 				'<p class="description">' + escapeHtml( i18n.connectMessage ) + '</p>' +
@@ -1504,7 +1501,6 @@
 
 			card.innerHTML =
 				'<h4>' + iconHtml() + escapeHtml( i18n.buttonLabel ) +
-				( bewAiEditor.isBeta ? ' <span class="bew-beta-tag">' + escapeHtml( i18n.betaTag ) + '</span>' : '' ) +
 				'</h4>' +
 				'<p class="bew-ai-editor-card-subtitle">' + escapeHtml( i18n.generatorSubtitle ) + '</p>' +
 				'<div class="bew-ai-editor-provider-row">' +
@@ -1687,7 +1683,6 @@
 
 			card.innerHTML =
 				'<h4>' + iconHtml() + escapeHtml( i18n.buttonLabel ) +
-				( bewAiEditor.isBeta ? ' <span class="bew-beta-tag">' + escapeHtml( i18n.betaTag ) + '</span>' : '' ) +
 				'</h4>' +
 				'<p class="bew-ai-editor-card-subtitle">' + escapeHtml( i18n.generatorSubtitle ) + '</p>' +
 				( providerLabel ? '<p class="description">' + escapeHtml( i18n.usingLabel ) + ': ' + escapeHtml( providerLabel ) + ( modelLabel ? ' · ' + escapeHtml( modelLabel ) : '' ) + '</p>' : '' ) +

@@ -286,6 +286,13 @@ class BEW_AJAX {
 		$providers = BEW_Plugin_Settings::get( 'ai_providers', [] );
 		$found     = false;
 
+		// A connection for a removed provider can't become the default.
+		foreach ( $providers as $p ) {
+			if ( isset( $p['id'] ) && $p['id'] === $id && ! bosa_ewc_ai_is_supported_provider_type( isset( $p['type'] ) ? $p['type'] : '' ) ) {
+				wp_send_json_error( __( 'This provider is no longer supported. Connect Google, OpenAI or Anthropic instead.', 'bosa-elementor-for-woocommerce' ) );
+			}
+		}
+
 		foreach ( $providers as &$p ) {
 			$is_match        = isset( $p['id'] ) && $p['id'] === $id;
 			$p['is_default'] = $is_match;
@@ -357,7 +364,7 @@ class BEW_AJAX {
 		$instruction = isset( $_POST['instruction'] ) ? sanitize_textarea_field( wp_unslash( $_POST['instruction'] ) ) : '';
 		$provider_id = isset( $_POST['provider_id'] ) ? sanitize_text_field( wp_unslash( $_POST['provider_id'] ) ) : '';
 
-		$providers = BEW_Plugin_Settings::get( 'ai_providers', [] );
+		$providers = bosa_ewc_get_supported_ai_providers();
 		$provider  = null;
 
 		if ( $provider_id ) {
@@ -528,7 +535,7 @@ class BEW_AJAX {
 	 * @return array|null
 	 */
 	private function find_provider( $id ) {
-		$providers = BEW_Plugin_Settings::get( 'ai_providers', [] );
+		$providers = bosa_ewc_get_supported_ai_providers();
 		foreach ( $providers as $p ) {
 			if ( isset( $p['id'] ) && $p['id'] === $id ) {
 				return $p;

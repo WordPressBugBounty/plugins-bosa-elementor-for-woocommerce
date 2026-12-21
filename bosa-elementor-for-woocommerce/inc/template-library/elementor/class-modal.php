@@ -159,6 +159,8 @@ class Bosa_Ewc_Modal {
 					'pro'            => __( 'Pro', 'bosa-elementor-for-woocommerce' ),
 					'loading'        => __( 'Loading…', 'bosa-elementor-for-woocommerce' ),
 					'no_results'     => __( 'No templates found.', 'bosa-elementor-for-woocommerce' ),
+					'source_error'   => __( 'Templates could not be loaded: this site could not reach the template server.', 'bosa-elementor-for-woocommerce' ),
+					'source_error_hint' => __( 'Click "Sync templates" to try again. If it keeps happening, contact Bosa support and include the details below (also shown in BEW > Settings > System Status).', 'bosa-elementor-for-woocommerce' ),
 					'refresh'        => __( 'Sync templates', 'bosa-elementor-for-woocommerce' ),
 					'end_of_list'    => __( 'Stay tuned! More awesome templates coming soon.', 'bosa-elementor-for-woocommerce' ),
 					'dep_title'          => __( 'Required Plugins', 'bosa-elementor-for-woocommerce' ),

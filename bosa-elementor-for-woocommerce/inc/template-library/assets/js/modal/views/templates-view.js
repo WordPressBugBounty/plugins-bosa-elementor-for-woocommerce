@@ -1,4 +1,4 @@
-﻿/* global BEWTemplateLibraryModal, Marionette, imagesLoaded */
+﻿/* global BEWTemplateLibraryModal, Marionette, imagesLoaded, _ */
 /**
  * Template grid — masonry layout with one BosaTemplateCardView per item.
  */
@@ -403,9 +403,7 @@ var BosaTemplatesView = Marionette.CollectionView.extend({
 
 		if ( ! this.collection.length ) {
 			this._priorCount = 0;
-			this.$el.html(
-				'<p class="bosa-tk-no-results">' + BEWTemplateLibraryModal.i18n.no_results + '</p>'
-			);
+			this.$el.html( this._emptyStateHtml() );
 			return;
 		}
 
@@ -426,6 +424,27 @@ var BosaTemplatesView = Marionette.CollectionView.extend({
 		this.scheduleLayout( function () {
 			self.$el.css( 'visibility', '' );
 		} );
+	},
+
+	/**
+	 * "No templates found", or, when the server reported that no template
+	 * source could be reached, a message saying so with the error details.
+	 */
+	_emptyStateHtml: function () {
+		var i18n = BEWTemplateLibraryModal.i18n;
+		var err  = this.collection.sourceError;
+
+		if ( ! err || ! i18n.source_error ) {
+			return '<p class="bosa-tk-no-results">' + i18n.no_results + '</p>';
+		}
+
+		var detail = err.message || err.code || '';
+
+		return '<div class="bosa-tk-no-results bosa-tk-source-error" role="alert">' +
+			'<p><strong>' + _.escape( i18n.source_error ) + '</strong></p>' +
+			'<p>' + _.escape( i18n.source_error_hint || '' ) + '</p>' +
+			( detail ? '<p><code>' + _.escape( detail ) + '</code></p>' : '' ) +
+		'</div>';
 	},
 
 	onError: function () {
