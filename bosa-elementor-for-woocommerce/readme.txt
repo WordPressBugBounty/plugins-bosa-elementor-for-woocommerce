@@ -3,7 +3,7 @@ Contributors: bosathemes
 Tags: elementor addons, woocommerce widgets, template library, ai builder, elementor widgets
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 2.1.5
+Stable tag: 2.1.6
 Requires PHP: 7.4
 Requires Plugins: elementor
 License: GNU General Public License v2 or later
@@ -201,6 +201,13 @@ No. Elementor Pro is not required.
 3. AI-powered Content Generator
 
 == Changelog ==
+
+= 2.1.6 =
+= Added =
+* Template Library: new bosa_ewc_template_library_public_read filter. A site that shows the library to visitors on its front end can let visitors read the template lists and categories. Off by default; importing, installing plugins and clearing the cache still need the same permissions as before.
+= Fixed =
+* Template Library: categories with "&" in the name (such as Finance & Accounting) now load their templates from the template server.
+* Version Control: Rollback now offers the WordPress.org release just before the installed version (for example 2.1.4 on 2.1.5). Before, a site updated from an older version was offered that version, even one not available on WordPress.org.
 
 = 2.1.5 =
 = Updated =
@@ -417,6 +424,9 @@ No. Elementor Pro is not required.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.1.6 =
+Template Library fix for categories with "&" in the name, and an option for sites that show the library to visitors.
 
 = 2.1.5 =
 Security fixes for the Search widget, the Template Library, stored AI keys and two more widgets. Recommended for all users.

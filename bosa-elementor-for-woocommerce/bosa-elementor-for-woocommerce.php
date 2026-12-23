@@ -3,7 +3,7 @@
 Plugin Name: BEW - Elementor Addons, Templates & AI Builder
 Plugin URI: https://bew.bosathemes.com
 Description: Enhance your website building experience with powerful Elementor widgets and a versatile, ready-to-use template library & AI-powered Content Generation for seamless customization and improved workflow efficiency.
-Version:     2.1.5
+Version:     2.1.6
 Requires at least: 6.9
 Requires PHP: 7.4
 Requires Plugins: elementor
@@ -17,7 +17,7 @@ Text Domain: bosa-elementor-for-woocommerce
 
 if (!defined('ABSPATH')) exit;
 
-define('BEW_VERSION', '2.1.5');
+define('BEW_VERSION', '2.1.6');
 
 // Tells Bosa Starter Sites that BEW shows its own "Bosa theme" recommendation
 // (admin/notices/theme-notice.php), so Starter Sites stays silent while BEW is

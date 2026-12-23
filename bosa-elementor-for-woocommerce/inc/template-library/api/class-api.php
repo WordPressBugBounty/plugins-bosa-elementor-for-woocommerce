@@ -53,8 +53,9 @@ class Bosa_Ewc_API {
 	public function register_routes() {
 		$auth  = [ $this, 'check_permission' ];
 		// Catalog reads are for the editor only (the modal sends a wp_rest
-		// nonce): anonymous requests must not trigger remote fetches.
-		$read  = [ $this, 'check_permission' ];
+		// nonce): anonymous requests must not trigger remote fetches, unless
+		// a site opts in (see check_read_permission()).
+		$read  = [ $this, 'check_read_permission' ];
 		$admin = [ $this, 'check_admin_permission' ];
 		$collection = $this->get_collection_args();
 		$type_map   = bosa_ewc_get_type_map();
@@ -165,6 +166,23 @@ class Bosa_Ewc_API {
 			);
 		}
 		return true;
+	}
+
+	/**
+	 * Catalog reads (templates, kit items, categories). Editors only by
+	 * default. A site that shows the library to visitors on its front end
+	 * (e.g. with the Bosa Template Library widget) can allow anonymous
+	 * reads with the `bosa_ewc_template_library_public_read` filter.
+	 * Import, install and cache actions are never affected.
+	 *
+	 * @param WP_REST_Request|null $request Request.
+	 * @return bool|WP_Error
+	 */
+	public function check_read_permission( ?WP_REST_Request $request = null ) {
+		if ( true === apply_filters( 'bosa_ewc_template_library_public_read', false, $request ) ) {
+			return true;
+		}
+		return $this->check_permission( $request );
 	}
 
 	/**

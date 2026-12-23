@@ -75,12 +75,15 @@ class BEW_Plugin_Settings {
 
 	const ROLLBACK_MIN_VERSION = '2.0.0';
 
+	/**
+	 * The WordPress.org release just before the installed version, e.g.
+	 * 2.1.4 on 2.1.5, whatever version the site was updated from (a site
+	 * that jumped from 2.0.0 to 2.1.5 still gets 2.1.4). Only released
+	 * versions are offered, since the rollback downloads from WordPress.org.
+	 *
+	 * @return string Empty when there is none.
+	 */
 	public static function get_rollback_version() {
-		$stored = self::get( 'previous_version', '' );
-		if ( $stored && version_compare( $stored, self::ROLLBACK_MIN_VERSION, '>=' ) && version_compare( $stored, BEW_VERSION, '<' ) ) {
-			return $stored;
-		}
-
 		$cached = get_transient( 'bew_rollback_version' );
 		if ( false !== $cached ) {
 			return $cached;
@@ -107,13 +110,13 @@ class BEW_Plugin_Settings {
 		usort( $versions, 'version_compare' );
 		$versions = array_values( $versions );
 
-		$prev          = '';
-		$current_index = array_search( BEW_VERSION, $versions, true );
-
-		if ( false !== $current_index && $current_index > 0 ) {
-			$prev = $versions[ $current_index - 1 ];
-		} elseif ( count( $versions ) >= 2 ) {
-			$prev = $versions[ count( $versions ) - 2 ];
+		// Highest release below the installed version. Also right when the
+		// installed version is not on WordPress.org yet.
+		$prev = '';
+		foreach ( $versions as $v ) {
+			if ( version_compare( $v, BEW_VERSION, '<' ) ) {
+				$prev = $v;
+			}
 		}
 
 		set_transient( 'bew_rollback_version', $prev ?: '', DAY_IN_SECONDS );

@@ -380,7 +380,9 @@ class Bosa_Ewc_Remote_Client {
 	 * @return array|WP_Error
 	 */
 	private function get( $path, $args = [] ) {
-		$url = add_query_arg( array_filter( $args ), $this->endpoint( $path ) );
+		// add_query_arg() does not encode values: a category such as
+		// "Finance & Accounting" would otherwise split at the "&".
+		$url = add_query_arg( rawurlencode_deep( array_filter( $args ) ), $this->endpoint( $path ) );
 		return $this->request_get( $url );
 	}
 
